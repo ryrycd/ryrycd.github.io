@@ -221,7 +221,7 @@ html,body{height:100%;overflow:hidden}
 /* Always the newest remote on the plain link: publishing stamps BUILD and version.txt. If the phone kept an older copy,
    load the new one once (with ?u=, which is then removed from the address bar). Checked on open and when Safari comes back. */
 (function () {
-  var BUILD = '20261214082744';
+  var BUILD = '20261214083529';
   var q = new URLSearchParams(location.search);
   if (q.has('u') || q.has('v')) { q.delete('u'); q.delete('v'); var qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
   function check() {

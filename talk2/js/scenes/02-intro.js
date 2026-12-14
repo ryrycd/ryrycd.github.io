@@ -1,6 +1,6 @@
 /* 02 · Who I am (v2): HEY EVERYBODY slams in on a red field that collapses into a band, a punch press stamps RYAN
    out of a ticket and Ryan's real photo pops out of the stub; Mr. Cancella's real photo bursts out of his ticket
-   (GOAT); night falls for "last night" (ringing clock, SUBSTITUTE); morning: DO · ASK · AI tags drop and sway. */
+   (GOAT); a taped photo of his parents for "Yes, those ones."; night falls for "last night" (ringing clock, SUBSTITUTE); morning: DO · ASK · AI tags drop and sway. */
 (() => {
   const css = `
   .s02{position:absolute;inset:0}
@@ -48,10 +48,17 @@
   .s02-tag.red .hole,.s02-tag.ink .hole{box-shadow:inset 0 4px 5px rgba(0,0,0,.45),0 0 0 9px rgba(255,240,225,.28)}
   .s02-tag .w{position:absolute;left:0;right:0;top:170px;text-align:center;font-family:Archivo;font-weight:900;font-stretch:66%;font-size:250px;line-height:.86;color:var(--ink)}
   .s02-tag.red .w,.s02-tag.ink .w{color:var(--stock)}
+  .s02-pol{position:absolute;padding:24px 24px 0;width:800px;background:linear-gradient(170deg,#fffdf7,#f6efde);will-change:transform;
+    box-shadow:0 44px 60px rgba(40,20,5,.38),0 6px 10px rgba(40,20,5,.2)}
+  .s02-pol img{display:block;width:800px;height:600px;object-fit:cover}
+  .s02-pol .cap{height:124px;display:flex;align-items:center;justify-content:center;font-family:Archivo;font-weight:900;font-stretch:66%;
+    font-size:86px;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+  .s02-pol .tape{position:absolute;top:-26px;left:320px;width:200px;height:60px;background:rgba(240,226,190,.82);transform:rotate(-3deg);
+    box-shadow:0 2px 3px rgba(60,40,10,.15)}
   .s02-str{position:absolute;left:228px;top:0;width:4px;background:linear-gradient(#5a5248,#2a2520);border-radius:2px}
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  ['img/faces/ryan.png', 'img/faces/cancella.png'].forEach(src => { const i = new Image(); i.src = src; });
+  ['img/faces/ryan.png', 'img/faces/cancella.png', 'img/faces/parents.jpg'].forEach(src => { const i = new Image(); i.src = src; });
 
   /* 5x7 dot-matrix letters */
   const FONT = {
@@ -149,7 +156,7 @@
     }
     const dieAt = li => ({ x: T1.x + letters[li].x - 14, y: T1.y + letters[li].y - 14 });
 
-    let t2, cImg, night, clock, note, goatEl, goatDone = false;
+    let t2, cImg, night, clock, note, goatEl, goatDone = false, par;
 
     /* ================= step 0: Hey everybody! ================= */
     function step0() {
@@ -195,9 +202,33 @@
       });
     }
 
+    /* ================= step 0b: "Yes, those ones." (Mr. & Mrs. Cokerdem) ================= */
+    let parStamps = [];
+    const pStamp = (t, o) => { const e = c.stamp(t, o); e.style.zIndex = 28; e.style.mixBlendMode = 'normal'; e.style.filter = 'none'; parStamps.push(e); };
+    function stepParents() {
+      finish(); stopDrift();
+      par = el('div', 's02-pol', root, '<div class="tape"></div><img src="img/faces/parents.jpg" alt=""><div class="cap">MR. &amp; MRS. COKERDEM</div>',
+        'left:170px;top:150px;z-index:26');
+      const tl = track(gsap.timeline());
+      tl.to(t1, { x: 2300, y: 120, rotation: 14, duration: 0.6, ease: 'power3.in' }, 0)
+        .to(panel, { clipPath: FULL, duration: 0.7, ease: 'power4.inOut' }, 0.05)
+        .to(c.camF, { x: 0, y: 0, scale: 1, duration: 0.8, ease: 'power3.out' }, 0)
+        .fromTo(par, { x: -1400, y: 240, rotation: -26 }, { x: 0, y: 0, rotation: -4, duration: 0.8, ease: 'power3.out' }, 0.3)
+        .add(() => c.shake(12), 1.05)
+        .add(() => pStamp('YES,<br>THOSE ONES.', { parent: root, x: 1480, y: 450, size: 120, rot: -8, color: '#FBF6EA' }), 1.4);
+      // "Please go easy on them."
+      c.at(3.4, () => { if (par && par.isConnected) pStamp('GO EASY ON THEM', { parent: root, x: 1480, y: 780, size: 66, rot: 5, color: '#FBF6EA', quiet: true }); });
+      c.at(2.2, () => { if (par && par.isConnected) loop(gsap.to(par, { rotation: -3, y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 })); });
+    }
+
     /* ================= step 1: Mr. Cancella ================= */
     function step1() {
       finish(); stopDrift();
+      if (par) {
+        gsap.set(t1, { autoAlpha: 0 });
+        gsap.killTweensOf(par); gsap.to(par, { x: -2200, y: -260, rotation: -34, duration: 0.65, ease: 'power3.in' });
+        parStamps.splice(0).forEach(e => gsap.to(e, { opacity: 0, duration: 0.25, onComplete: () => e.remove() }));
+      }
       gsap.killTweensOf(die); gsap.set(die, { opacity: 0 });
       t2 = el('div', 's02-tw', root, '', 'left:150px;top:250px;width:1620px;height:640px;z-index:22');
       const f2 = el('div', 's02-face', t2, '', '--px:1000px');
@@ -339,6 +370,7 @@
 
     return [
       { cue: 'Hey everybody!', hold: 10, run: step0 },
+      { cue: 'Yes, those ones', hold: 5, run: stepParents },
       { cue: 'Mr. Cancella', hold: 13, run: step1 },
       { cue: 'I only found out I was doing this last night', hold: 7, run: step2 },
       { cue: 'start doing things, start asking for things', hold: 7, run: step3 },

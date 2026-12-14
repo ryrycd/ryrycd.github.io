@@ -98,6 +98,9 @@ section{margin-top:34px}
 .tell p i{font-weight:300;color:var(--red)}
 .tell .s{margin-top:8px;font-size:17px;color:#5d564a;font-variation-settings:"opsz" 14}
 .tell .btns{grid-template-columns:1fr 1fr}
+.tell .nums{margin-top:16px;text-align:center;font:500 16px/1.7 var(--sans,inherit);color:var(--ink)}
+.tell .nums b{font-weight:800}
+.tell .cpyc{margin-top:8px;padding:8px 16px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;font:800 13px var(--cond,inherit);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .tell .mail{display:block;margin-top:14px;text-align:center;font:600 17px var(--sans,inherit);color:var(--ink)}
 .tell .mail b{color:var(--red)}
 .writing{display:flex;align-items:center;gap:14px;background:var(--stock);border-radius:18px;padding:26px;box-shadow:0 14px 26px rgba(60,40,10,.12);font-size:22px;line-height:1.2}
@@ -156,11 +159,12 @@ section{margin-top:34px}
       <div class="s">Or when they say no. He wants to hear every single one.</div>
       <div class="btns">
         <a class="btn" id="wa" href="https://wa.me/13474642995" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" href="sms:+17042499818">iMessage</a>
+        <a class="btn" id="im" href="sms:+17042499818">iMessage / text</a>
         <a class="btn" href="https://www.linkedin.com/in/ryan-cokerdem-depriest" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" id="em" href="mailto:ryrycdryrycd@gmail.com?subject=Just%20ask%20%C2%B7%20Nido">Email</a>
       </div>
       <a class="mail" id="em2" href="mailto:ryrycdryrycd@gmail.com?subject=Just%20ask%20%C2%B7%20Nido">Email Ryan: <b>ryrycdryrycd@gmail.com</b></a>
+      <div class="nums">Text or iMessage: <b>+1 704 249 9818</b><br>WhatsApp: <b>+1 347 464 2995</b><br>Email: <b>ryrycdryrycd@gmail.com</b><br><button type="button" id="cpyc" class="cpyc">Copy Ryan's contacts</button></div>
       <a class="card" href="https://ryrycd.github.io/">Ryan's contact card</a>
     </div>
   </section>
@@ -269,7 +273,7 @@ section{margin-top:34px}
     if (!n) viaNtfy();
     var g = GEN;
     g.t1 = setTimeout(function () { if (!g.acked && !g.done) { viaNtfy(); } }, 7000);
-    g.t2 = setTimeout(function () { finishGen(g, null); }, 75000);
+    g.t2 = setTimeout(function () { finishGen(g, null); }, 180000);
     g.pi = setInterval(function () { if (!g.done && (!g.acked || Date.now() - g.t0 > 30000) && Date.now() - g.t0 > 9000) pollGen(g); }, 5000);
   }
   function pollGen(g) {
@@ -402,6 +406,37 @@ section{margin-top:34px}
   setTimeout(poll, 6000); setInterval(poll, 90000);
   window.__ask = { onPub: onPub, draft: draft, brokers: BROKERS, onGen: onGen, get gen() { return GEN; } };
 })();
+
+  /* Laptops: mailto/sms/wa.me links often do nothing on a laptop, so open the web versions and copy what they need */
+  (function () {
+    var UA = navigator.userAgent, MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), MAC = /Macintosh/.test(UA) && !MOBILE;
+    function T(m) { var t = document.getElementById('toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(T.h); T.h = setTimeout(function () { t.classList.remove('on'); }, 4500); }
+    function cp(t) { try { navigator.clipboard.writeText(t); } catch (x) { } try { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } catch (x) { } }
+    var b = document.getElementById('cpyc');
+    if (b) b.addEventListener('click', function () { cp('Ryan Cokerdem-DePriest\nText/iMessage: +1 704 249 9818\nWhatsApp: +1 347 464 2995\nEmail: ryrycdryrycd@gmail.com\nLinkedIn: https://www.linkedin.com/in/ryan-cokerdem-depriest'); b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = "Copy Ryan's contacts"; }, 2600); });
+    if (MOBILE) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/^mailto:/i.test(h)) {
+        e.preventDefault();
+        var q = h.slice(7).split('?'), to = decodeURIComponent(q[0] || ''), sub = '', body = '';
+        (q[1] || '').split('&').forEach(function (kv) { var i = kv.indexOf('='), k = kv.slice(0, i).toLowerCase(), v = ''; try { v = decodeURIComponent(kv.slice(i + 1)); } catch (x) { v = kv.slice(i + 1); } if (k === 'subject') sub = v; if (k === 'body') body = v; });
+        cp(body || to);
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+        T('Opening Gmail. Use another email? It\'s copied: paste it.');
+      } else if (/^sms:/i.test(h)) {
+        e.preventDefault(); var n = h.slice(4).split('?')[0];
+        cp(n); T('Number copied: ' + n + '. Text or iMessage it from your phone.');
+        if (MAC) setTimeout(function () { location.href = h; }, 300);
+      } else if (/^https:\/\/wa\.me\//i.test(h)) {
+        e.preventDefault();
+        var m = h.match(/wa\.me\/(\d+)(?:\?text=(.*))?/i), ph = m ? m[1] : '13474642995', tx = m && m[2] ? m[2] : '';
+        window.open('https://web.whatsapp.com/send?phone=' + ph + (tx ? '&text=' + tx : ''), '_blank', 'noopener');
+        T('Opening WhatsApp Web. Not signed in there? Message +' + ph + ' from your phone.');
+      }
+    }, true);
+  })();
 </script>
 </body>
 </html>

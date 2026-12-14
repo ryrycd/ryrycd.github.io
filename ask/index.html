@@ -97,7 +97,15 @@ section{margin-top:34px}
 .tell p{font-size:34px;line-height:1.02;letter-spacing:-.03em}
 .tell p i{font-weight:300;color:var(--red)}
 .tell .s{margin-top:8px;font-size:17px;color:#5d564a;font-variation-settings:"opsz" 14}
-.tell .btns{grid-template-columns:1fr 1fr 1fr}
+.tell .btns{grid-template-columns:1fr 1fr}
+.tell .mail{display:block;margin-top:14px;text-align:center;font:600 17px var(--sans,inherit);color:var(--ink)}
+.tell .mail b{color:var(--red)}
+.writing{display:flex;align-items:center;gap:14px;background:var(--stock);border-radius:18px;padding:26px;box-shadow:0 14px 26px rgba(60,40,10,.12);font-size:22px;line-height:1.2}
+.writing .dot{flex:none;width:14px;height:14px;border-radius:50%;background:#FF6B57;box-shadow:0 0 0 0 rgba(255,107,87,.6);animation:pulse 1.6s infinite}
+.writing small{display:block;font-size:15px;color:#5d564a;margin-top:4px}
+.letter .msg[contenteditable]{outline:none}.letter .msg[contenteditable]:focus{background:rgba(211,58,44,.05)}
+.again{display:block;margin:14px auto 0;background:none;border:0;font:800 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+
 .tell a.card{display:block;margin-top:16px;text-align:center;font:800 13px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,160%);background:var(--ink);color:var(--stock);padding:13px 18px;border-radius:12px;
   font-size:16px;box-shadow:0 14px 30px rgba(40,30,10,.3);transition:transform .35s cubic-bezier(.2,1.4,.4,1);text-align:center}
@@ -110,7 +118,7 @@ section{margin-top:34px}
 <main>
   <p class="kicker"><span><b>Just ask</b> · Nido de Águilas</span><span>Ryan Cokerdem-DePriest</span></p>
   <h1>Just <i>ask.</i></h1>
-  <p class="sub">Fill in your ticket, and this page writes the message for you. Send it tonight.</p>
+  <p class="sub">Fill in your ticket, and Claude writes the message for you. Send it tonight.</p>
 
   <section id="liveSec" hidden>
     <div class="live">
@@ -128,12 +136,12 @@ section{margin-top:34px}
     <form class="ticket" id="f" autocomplete="off">
       <div class="hd"><span>ADMIT ONE</span><b>YOUR ASK</b></div>
       <div class="perf"></div>
-      <div class="row"><div class="n">1</div><label for="q1">I love</label><input id="q1" maxlength="120" placeholder="football"></div>
-      <div class="row"><div class="n">2</div><label for="q2">The crazy version</label><input id="q2" maxlength="200" placeholder="play one match with Colo-Colo"></div>
-      <div class="row"><div class="n">3</div><label for="q3">The one person who could say yes</label><input id="q3" maxlength="160" placeholder="the head coach of Colo-Colo"><div class="hint">Stuck? Think of one thing at Nido you would change. Who gets to decide that?</div></div>
-      <div class="row"><div class="n">4</div><label for="q4">My ask</label><textarea id="q4" rows="3" maxlength="600" placeholder="Could I train with your team for one day?"></textarea></div>
+      <div class="row"><div class="n">1</div><label for="q1">I love</label><input id="q1" maxlength="120" placeholder="e.g. football"></div>
+      <div class="row"><div class="n">2</div><label for="q2">The crazy version</label><input id="q2" maxlength="200" placeholder="e.g. play one match with Colo-Colo"></div>
+      <div class="row"><div class="n">3</div><label for="q3">The one person who could say yes</label><input id="q3" maxlength="160" placeholder="e.g. the head coach of Colo-Colo"><div class="hint">Stuck? Think of one thing at Nido you would change. Who gets to decide that?</div></div>
+      <div class="row"><div class="n">4</div><label for="q4">My ask</label><textarea id="q4" rows="3" maxlength="600" placeholder="e.g. Could I train with your team for one day?"></textarea></div>
       <div class="name">YOUR NAME <input id="nm" maxlength="60" placeholder="for the end of the message"></div>
-      <button class="btn primary big wide" type="submit" id="go">Done. Write my message →</button>
+      <button class="btn primary big wide" type="submit" id="go">Done. Claude, write my message →</button>
     </form>
   </section>
 
@@ -150,7 +158,9 @@ section{margin-top:34px}
         <a class="btn" id="wa" href="https://wa.me/13474642995" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn" href="sms:+17042499818">iMessage</a>
         <a class="btn" href="https://www.linkedin.com/in/ryan-cokerdem-depriest" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" id="em" href="mailto:ryrycdryrycd@gmail.com?subject=Just%20ask%20%C2%B7%20Nido">Email</a>
       </div>
+      <a class="mail" id="em2" href="mailto:ryrycdryrycd@gmail.com?subject=Just%20ask%20%C2%B7%20Nido">Email Ryan: <b>ryrycdryrycd@gmail.com</b></a>
       <a class="card" href="https://ryrycd.github.io/">Ryan's contact card</a>
     </div>
   </section>
@@ -181,14 +191,17 @@ section{margin-top:34px}
       (o.u ? '<a class="btn wide" data-a="contact" target="_blank" rel="noopener"></a>' : '') + '</div>';
     w.querySelector('.who').textContent = o.p || 'Your person';
     var role = w.querySelector('.role'); role.textContent = o.r || ''; if (!o.r) role.remove();
-    w.querySelector('.msg').textContent = o.m || '';
+    var msgEl = w.querySelector('.msg'); msgEl.textContent = o.m || '';
+    if (o.edit) { msgEl.contentEditable = 'true'; msgEl.spellcheck = false; }
+    var cur = function () { return o.edit ? msgEl.innerText.replace(/\n{3,}/g, '\n\n').trim() : (o.m || ''); };
     var mail = w.querySelector('[data-a=mail]');
-    mail.href = 'mailto:?subject=' + encodeURIComponent('My ask' + (o.p ? ' for ' + o.p : '')) + '&body=' + encodeURIComponent(o.m || '');
+    var setMail = function () { mail.href = 'mailto:' + (/^mailto:/i.test(o.u || '') ? o.u.slice(7).split('?')[0] : '') + '?subject=' + encodeURIComponent('My ask' + (o.p ? ' for ' + o.p : '')) + '&body=' + encodeURIComponent(cur()); };
+    setMail(); msgEl.addEventListener('input', setMail);
     var ct = w.querySelector('[data-a=contact]');
-    if (ct) { ct.href = /^https?:\/\//i.test(o.u) ? o.u : 'https://' + o.u; ct.textContent = 'Find ' + (o.c || 'their contact') + ' →'; }
+    if (ct) { ct.href = /^(https?:\/\/|mailto:)/i.test(o.u) ? o.u : 'https://' + o.u; ct.textContent = 'Find ' + (o.c || 'their contact') + ' →'; }
     w.querySelector('[data-a=copy]').addEventListener('click', function () {
       var b = this, st = w.querySelector('.stamp');
-      copy(o.m || '').then(function (ok) {
+      copy(cur()).then(function (ok) {
         if (!ok) { toast('Select the message and copy it by hand.'); return; }
         b.textContent = 'Copied!'; st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit');
         toast('Copied. Paste it into an email or a DM tonight.');
@@ -223,15 +236,60 @@ section{margin-top:34px}
     var v = vals();
     if (!v.q1 && !v.q3 && !v.q4) { toast('Fill in at least who you\'re asking and your ask.'); $('q3').focus(); return; }
     try { localStorage.setItem(MINE, JSON.stringify(v)); } catch (x) { }
-    var o = { p: v.q3 || 'Your person', m: draft(v) };
-    var out = $('out'); out.innerHTML = ''; out.appendChild(letter(o));
     $('outSec').hidden = false;
-    var st = out.querySelector('.stamp'); st.textContent = 'ASKED'; setTimeout(function () { st.classList.add('hit'); }, 350);
-    setTimeout(function () { st.textContent = 'COPIED'; }, 1400);
+    requestGen(v);
     $('outSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var em = 'mailto:ryrycdryrycd@gmail.com?subject=' + encodeURIComponent('Just ask · Nido · ' + (v.q3 || 'my ask')) + '&body=' + encodeURIComponent('Hi Ryan! I\'m from Nido. I asked ' + (v.q3 || 'someone') + ': ' + (v.q4 || '') + '\nThey said: ');
+    $('em').href = em; $('em2').href = em;
     $('wa').href = 'https://wa.me/13474642995?text=' + encodeURIComponent('Hi Ryan! I\'m from Nido. I asked ' + (v.q3 || 'someone') + ': ' + (v.q4 || '') + '\nThey said: ');
     sendDone();
   });
+
+  /* ---------- Claude writes it: request over the relay to the helper on Ryan's Mac (Claude Haiku) ---------- */
+  var GEN = null;
+  function showLetter(o, fresh) {
+    var out = $('out'); out.innerHTML = ''; o.edit = true; out.appendChild(letter(o));
+    var st = out.querySelector('.stamp'); st.textContent = 'ASKED'; setTimeout(function () { st.classList.add('hit'); }, 350);
+    setTimeout(function () { st.textContent = 'COPIED'; }, 1400);
+    var hint = document.createElement('div'); hint.className = 'writing'; hint.style.cssText = 'font-size:16px;padding:14px 18px;margin-top:14px;box-shadow:none;background:transparent';
+    hint.textContent = o.byClaude ? 'Written by Claude for you. Tap the message to change anything before you send it.' : 'Tap the message to change anything before you send it.';
+    out.appendChild(hint);
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Ask Claude to write it again ↻';
+    again.addEventListener('click', function () { requestGen(GEN ? GEN.v : vals()); });
+    out.appendChild(again);
+  }
+  function requestGen(v) {
+    if (GEN && !GEN.done) { clearTimeout(GEN.t1); clearTimeout(GEN.t2); clearInterval(GEN.pi); }
+    var rid = Math.random().toString(36).slice(2, 10);
+    GEN = { v: v, rid: rid, t0: Date.now(), acked: false, done: false };
+    $('out').innerHTML = '<div class="writing"><span class="dot"></span><div><span id="gw">Claude is writing your message…</span><small>It looks up your person and writes it for you. About 20 seconds.</small></div></div>';
+    var msg = { f: 'r', t: 'gen', id: myId(), rid: rid, v: { q1: v.q1, q2: v.q2, q3: v.q3, q4: v.q4 } };
+    var n = mqttSend(msg);
+    var viaNtfy = function () { fetch('https://ntfy.sh/' + TOPIC + '-gen', { method: 'POST', body: JSON.stringify(msg) }).catch(function () { }); };
+    if (!n) viaNtfy();
+    var g = GEN;
+    g.t1 = setTimeout(function () { if (!g.acked && !g.done) { viaNtfy(); } }, 7000);
+    g.t2 = setTimeout(function () { finishGen(g, null); }, 75000);
+    g.pi = setInterval(function () { if (!g.done && (!g.acked || Date.now() - g.t0 > 30000) && Date.now() - g.t0 > 9000) pollGen(g); }, 5000);
+  }
+  function pollGen(g) {
+    fetch('https://ntfy.sh/' + TOPIC + '-gen-' + myId() + '/json?poll=1&since=' + Math.floor(g.t0 / 1000 - 5)).then(function (r) { return r.text(); }).then(function (t) {
+      t.split('\n').forEach(function (l) { try { var d = JSON.parse(l); if (d.event === 'message') onGen(JSON.parse(d.message)); } catch (e) { } });
+    }).catch(function () { });
+  }
+  function onGen(m) {
+    var g = GEN;
+    if (!m || m.t !== 'gen' || !g || m.id !== myId() || m.rid !== g.rid || g.done) return;
+    if (m.q) { g.acked = true; var w = $('gw'); if (w) w.textContent = 'Claude is writing your message… (finding your person)'; return; }
+    finishGen(g, m.err ? null : m);
+  }
+  function finishGen(g, r) {
+    if (!g || g.done || g !== GEN) return;
+    g.done = true; clearTimeout(g.t1); clearTimeout(g.t2); clearInterval(g.pi);
+    var v = g.v, me = v.nm || '[Your name]';
+    if (r && r.m) showLetter({ p: r.p || v.q3 || 'Your person', r: r.r || '', c: r.c || '', u: r.u || '', m: String(r.m).replace(/\[Your name\]/g, me), byClaude: true });
+    else { showLetter({ p: v.q3 || 'Your person', m: draft(v) }); toast('Claude is busy right now, so here is a draft. Edit it, or try again in a minute.'); }
+  }
 
   /* ---------- the live demo's message, from the deck ---------- */
   var items = [], stage = -1, gotMqtt = false, shownAt = 0;
@@ -313,10 +371,15 @@ section{margin-top:34px}
       else if (type === 3) {
         var tl = (body[0] << 8) | body[1], p = 2 + tl + (((h >> 1) & 3) ? 2 : 0);
         if (dec.decode(body.subarray(2, 2 + tl)) !== TOP_IN) continue;
-        try { var m = JSON.parse(dec.decode(body.subarray(p))); gotMqtt = true; onPub(m); } catch (e) { }
+        try { var m = JSON.parse(dec.decode(body.subarray(p))); gotMqtt = true; if (m && m.t === 'gen') onGen(m); else onPub(m); } catch (e) { }
       }
     }
     b.buf = buf.slice(off);
+  }
+  function mqttSend(obj) {
+    var payload = Array.prototype.slice.call(enc.encode(JSON.stringify(obj))), n = 0;
+    BROKERS.forEach(function (b) { if (b.st === 'ok' && b.ws && b.ws.readyState === 1) { try { b.ws.send(pkt(0x30, str(TOP_OUT).concat(payload))); n++; } catch (e) { } } });
+    return n;
   }
   var pendingDone = false;
   function sendDone() { pendingDone = true; flushDone(); }
@@ -337,7 +400,7 @@ section{margin-top:34px}
     }).catch(function () { });
   }
   setTimeout(poll, 6000); setInterval(poll, 90000);
-  window.__ask = { onPub: onPub, draft: draft, brokers: BROKERS };
+  window.__ask = { onPub: onPub, draft: draft, brokers: BROKERS, onGen: onGen, get gen() { return GEN; } };
 })();
 </script>
 </body>

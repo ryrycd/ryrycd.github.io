@@ -103,8 +103,12 @@
   var LOVE_RE = /\b(?:so\s+)?(?:you|u|ya|he|she)\s+(?:really\s+)?(?:love|loves|like|likes|lav|laugh)\s+(.+)$/i;
   var DREAM_RE = /\b(?:dream|dreams|stream|drink|dreamt?)\s*(?:is|was|would be|'s|s|will be|it's|its)\s+(.+)$/i;
   var LOVE_STOP = /\s+(?:and|so|what|if|but|right|okay|ok|now|cool|nice|great|awesome|yeah|perfect)\b.*$/i;
+  // speech recognition mishears Chilean names (Colo-Colo comes out as "Coca-Cola")
+  function fixNames(s) {
+    return s.replace(/\b(?:coca|cola|kolo|colo|polo)[\s-]*(?:cola|colo|kolo)\b/gi, 'Colo-Colo');
+  }
   function cleanAnswer(s, maxWords) {
-    s = norm(s).replace(/^(?:um|uh|like)\s+/i, '');
+    s = fixNames(norm(s)).replace(/^(?:um|uh|like)\s+/i, '');
     var w = s.split(' ').filter(Boolean).slice(0, maxWords);
     return w.join(' ').replace(/\s+(?:um|uh|okay|ok|right|yeah)$/i, '').trim();
   }

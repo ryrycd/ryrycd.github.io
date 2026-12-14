@@ -285,8 +285,8 @@
         .to(rings, { opacity: 0, duration: 0.1 }, 2.72)
         .fromTo(note, { x: 1400, rotation: 18 }, { x: 0, rotation: 2.5, duration: 0.7, ease: 'power3.out' }, 1.25)
         .add(() => c.shake(8), 1.8)
-        // "because the person who was supposed to be here backed out"
-        .add(() => c.stamp('SUBSTITUTE', { parent: note, x: 450, y: 452, size: 92, rot: -6, quiet: true }), 3.4);
+        // "when a spot opened up on today's schedule"
+        .add(() => c.stamp('LAST MINUTE', { parent: note, x: 450, y: 452, size: 92, rot: -6, quiet: true }), 3.4);
       loop(gsap.fromTo(sc, { rotation: 0, svgOrigin: '260 306' }, { rotation: 360, svgOrigin: '260 306', duration: 60, ease: 'steps(60)', repeat: -1 }));
       c.at(lag + 3, () => {
         stars.forEach(s => loop(gsap.to(s, { opacity: R(0.15, 0.5), duration: R(0.6, 1.8), yoyo: true, repeat: -1, ease: 'sine.inOut', delay: R(0, 2) })));

@@ -14,6 +14,7 @@
  *
  *   CLASS.publishLive(result, vol)   called by scene 16 when a result (live or backup) shows
  *   CLASS.count()                    asks written this session (reset when the deck goes back before scene 16)
+ *   Reset show clears today's items (and the retained copy), so each class only sees its own volunteer's message.
  *   ?ask=<topic> overrides the topic (tests). ?noask turns this off.
  */
 (function () {
@@ -49,6 +50,9 @@
   function hook() {
     var d = window.DECK;
     if (!d || typeof d.on !== 'function') { setTimeout(hook, 300); return; }
+    // Reset show (Home / the phone's Reset button): the next class starts clean, and a test run leaves nothing behind.
+    // (Each student's own laptop keeps any message it already showed.)
+    d.on('reset', function () { items = []; save(); ids = {}; n = 0; scene = -1; send(true); });
     d.on('state', function (e) {
       if (!e || typeof e.scene !== 'number') return;
       if (e.sceneName && /standby/i.test(e.sceneName)) { if (scene !== -1) { scene = -1; ids = {}; n = 0; send(false); } return; }

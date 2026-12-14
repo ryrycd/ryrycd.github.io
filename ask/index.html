@@ -260,12 +260,21 @@ section{margin-top:34px}
     $('earlier').hidden = items.length < 2;
   }
   $('lopen').addEventListener('click', function () { $('lbody').hidden = false; this.hidden = true; });
+  // messages this laptop has already shown stay here (the deck clears its list between classes)
+  var KEPT = 'ja-ask-live';
+  function kept() { try { return JSON.parse(localStorage.getItem(KEPT) || '[]') || []; } catch (e) { return []; } }
   function onPub(m) {
     if (!m || m.t !== 'pub') return;
     if (typeof m.s === 'number') stage = m.s;
-    if (Array.isArray(m.items)) items = m.items.slice(0, 8);
+    var got = Array.isArray(m.items) ? m.items.slice(0, 8) : [];
+    var all = got.concat(kept()), seenK = {}, out = [];
+    all.forEach(function (x) { var k = x && (x.at + '|' + x.p); if (x && !seenK[k]) { seenK[k] = 1; out.push(x); } });
+    out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    items = out.slice(0, 8);
+    if (got.length) { try { localStorage.setItem(KEPT, JSON.stringify(items)); } catch (e) { } }
     paintLive();
   }
+  if (kept().length) onPub({ t: 'pub', items: [] });
   setInterval(paintLive, 30000);
 
   /* ---------- relay: same public MQTT brokers as the talk's remote, public topic only ---------- */

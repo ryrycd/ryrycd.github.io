@@ -245,7 +245,7 @@ DECK.addScene('Live Claude', ctx => {
   /* ================= state machine ================= */
   let phase = 'idle';            // idle -> listening -> countdown -> asking -> result
   const vol = { love: '', dream: '', final: false };
-  let cdTl = null, job = null, result = null, wantBig = false, t0 = 0, clockT = null, waitT = null;
+  let cdTl = null, job = null, result = null, wantBig = false, t0 = 0, clockT = null, waitT = null, hardT = null;
 
   function onVolunteer(d, fromMic) {
     if (!d || phase === 'asking' || phase === 'result') return;
@@ -398,6 +398,7 @@ DECK.addScene('Live Claude', ctx => {
   function showResult(r) {
     if (phase === 'result') return;
     phase = 'result';
+    clearTimeout(hardT);
     clearInterval(clockT);
     if (!r) r = { person: 'Ask one person', role: '', why: '', contact: '', contact_url: '', message: '', url: '' };
     result = r;
@@ -482,7 +483,7 @@ DECK.addScene('Live Claude', ctx => {
   /* ================= events ================= */
   const offs = [];
   const sub = (n, f) => { if (D && typeof D.on === 'function') { const off = D.on(n, f); if (typeof off === 'function') offs.push(off); } };
-  ctx.onClear(() => { offs.forEach(f => { try { f(); } catch (e) { } }); cancelAll(); clearInterval(clockT); try { window.LISTEN && LISTEN.mode === 'volunteer' && LISTEN.stop(); } catch (e) { } });
+  ctx.onClear(() => { clearTimeout(hardT); offs.forEach(f => { try { f(); } catch (e) { } }); cancelAll(); clearInterval(clockT); try { window.LISTEN && LISTEN.mode === 'volunteer' && LISTEN.stop(); } catch (e) { } });
   sub('volunteer', d => onVolunteer(d));
   sub('live-redo', () => redo());
   sub('live-backup', () => {
@@ -569,10 +570,19 @@ DECK.addScene('Live Claude', ctx => {
       cue: "That's a real person", hold: 10, run() {
         wantBig = true;
         if (phase === 'result' && result) { showBigQR(); return; }
-        // hard stop: whatever is happening, show a message now
-        if (phase === 'asking' && job) { job.backup('hard-stop'); return; }
-        ask({ backup: !(vol.love || vol.dream) });
-        if (job) job.backup('hard-stop');
+        // Claude is still working: let it finish (it shows up by itself, big). Only after 50 s from the start does the
+        // backup take over. (Session 1: this tap came 2 s into the search and forced the backup.)
+        const holdOn = () => {
+          const my = job;
+          clearTimeout(hardT);
+          hardT = setTimeout(() => { if (job === my && phase === 'asking') job.backup('hard-stop'); }, Math.max(0, 50000 - (Date.now() - t0)));
+          status('Claude is still searching: the answer comes up by itself', 'asking');
+        };
+        if (phase === 'asking' && job) { holdOn(); return; }
+        const heard = !!(vol.love || vol.dream || (S.volunteer && (S.volunteer.love || S.volunteer.dream)));
+        ask({ backup: !heard });
+        if (job && heard) holdOn();
+        else if (job) job.backup('hard-stop');
       }
     }
   ];

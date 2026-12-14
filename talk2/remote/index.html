@@ -139,6 +139,8 @@ html,body{height:100%;overflow:hidden}
 #sx .lb{font-size:.64em;font-weight:800;letter-spacing:.1em;color:var(--red);margin-right:.25em}
 #sx .nx{margin-top:.45em;padding-top:.4em;border-top:2px dashed rgba(28,26,22,.2);color:var(--red);font-weight:800;line-height:1.2}
 #sx .nx small{display:block;font-size:.5em;letter-spacing:.16em;font-weight:800;color:var(--mute);margin-bottom:.15em}
+#sx .cs{font-size:.62em;font-weight:800;line-height:1.25;color:#fff;background:var(--ink);border-radius:10px;padding:.45em .6em;margin-bottom:.55em}
+#sx .cs.wait{background:var(--red)}
 #sx .hd{font-size:.58em;font-weight:800;letter-spacing:.12em;color:var(--red);margin-bottom:.5em;text-transform:uppercase}
 .nav{display:flex;gap:10px;flex:none}
 .nav #back{flex:0 0 30%;height:96px;font-size:18px}
@@ -221,7 +223,7 @@ html,body{height:100%;overflow:hidden}
 /* Always the newest remote on the plain link: publishing stamps BUILD and version.txt. If the phone kept an older copy,
    load the new one once (with ?u=, which is then removed from the address bar). Checked on open and when Safari comes back. */
 (function () {
-  var BUILD = '20261214083529';
+  var BUILD = '20261214094905';
   var q = new URLSearchParams(location.search);
   if (q.has('u') || q.has('v')) { q.delete('u'); q.delete('v'); var qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
   function check() {
@@ -734,10 +736,15 @@ html,body{height:100%;overflow:hidden}
     else if (!started) head = 'Before you start · your first tap plays the alligator';
     else if (/standby/i.test(deck.n || '')) head = 'Black screen · your first tap plays the alligator';
     else key = deck.sc + ':' + deck.st;
-    var k2 = key + '|' + head + '|' + innerHeight;
+    var cl = deck && deck.sc === 15 && deck.cl ? String(deck.cl) : '';
+    var k2 = key + '|' + head + '|' + innerHeight + '|' + cl;
     if (k2 === shownKey) return;
     shownKey = k2;
     var c = SC[key], h = head ? '<div class="hd">' + esc(head) + '</div>' : '';
+    if (cl) {   // live Claude: what it's doing right now, and a clear WAIT while it searches
+      var busy = !/^(Claude found|Backup|Listening)/i.test(cl);
+      h += '<div class="cs' + (busy ? ' wait' : '') + '">' + (busy ? 'WAIT, DON’T TAP YET · ' : 'CLAUDE · ') + esc(cl) + '</div>';
+    }
     if (c) {
       h += fmtScript(c.t, c.t.charAt(0) === '⟪' ? 0 : (c.b || 0));
       h += c.n ? '<div class="nx"><small>TAP NEXT AT</small>“' + esc(c.n) + '”</div>' : '<div class="nx"><small>THE END</small>That’s the last slide.</div>';

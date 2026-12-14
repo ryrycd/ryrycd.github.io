@@ -198,7 +198,7 @@
     try { if (!isBackup) { /* stream already ended */ } else this.ctrl && this.ctrl.abort(); } catch (e) { }
     var out = {
       person: r.person || '', role: r.role || '', why: r.why || '', contact: r.contact || '', contact_url: r.contact_url || '',
-      message: r.message || '', love: this.input.love, dream: this.input.dream,
+      message: r.message || '', love: (!isBackup && r.love) || this.input.love, dream: (!isBackup && r.dream) || this.input.dream,
       backup: !!isBackup, mock: !!r.mock, interest: r.interest || '', elapsed: Math.round(this.elapsed())
     };
     out.url = msgUrl(out);

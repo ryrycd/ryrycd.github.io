@@ -112,11 +112,14 @@
     var w = s.split(' ').filter(Boolean).slice(0, maxWords);
     return w.join(' ').replace(/\s+(?:um|uh|okay|ok|right|yeah)$/i, '').trim();
   }
+  // where the volunteer's answer ends and Ryan starts talking again ("…Olympics. And you know what, this is exactly…")
+  var DREAM_STOP = /\s+(?:and\s+)?(?:you\s+know|this\s+is|that\s+is|that's|thats|it's\s+(?:amazing|great|awesome)|okay|ok|alright|all\s+right|right|cool|nice|wow|amazing|awesome|great|perfect|beautiful|incredible|exactly|love\s+(?:it|that)|i\s+love|thank\s+you|thanks|so\s+let's|let's|let\s+us|claude|everybody|everyone|guys|yes|yeah)\b.*$/i;
   function parseVolunteer(text) {
     var s = norm(text), out = {};
     var d = s.match(DREAM_RE);
     if (d) {
-      var dream = cleanAnswer(d[1], 18).replace(/\s+(?:okay|ok|alright|right|cool|nice|wow|amazing)(?:\s.*)?$/i, '');
+      var dream = cleanAnswer(d[1], 24).replace(DREAM_STOP, '');
+      dream = dream.split(' ').slice(0, 10).join(' ').replace(/\s+(?:and|so|but|or|the|a|to|um|uh)$/i, '');
       if (dream && !/^(?:to\s*)?$/i.test(dream) && !/^(?:come on|i need)/i.test(dream)) out.dream = dream;
       s = s.slice(0, d.index);
     }
@@ -194,8 +197,11 @@
       if (!p.dream && DREAM_LEAD.test(pn)) { var q2 = parseVolunteer(pn + ' ' + text); if (q2.dream) p.dream = q2.dream; }
     }
     var changed = false;
-    if (p.love && p.love !== vol.love) { vol.love = p.love; changed = true; }
-    if (p.dream && p.dream !== vol.dream) { vol.dream = p.dream; changed = true; }
+    if (p.love && p.love !== vol.love && !(vol.loveLocked && p.love.length > vol.love.length && p.love.indexOf(vol.love) === 0)) { vol.love = p.love; changed = true; }
+    // once a final (a pause) has the dream, it only changes if the dream is asked again, never by growing longer
+    if (p.dream && p.dream !== vol.dream && !(vol.dreamLocked && p.dream.indexOf(vol.dream) === 0)) { vol.dream = p.dream; changed = true; }
+    if (!partial && p.dream) vol.dreamLocked = true;
+    if (!partial && p.love) vol.loveLocked = true;
     if (!changed && partial) return;
     if (!p.love && !p.dream) return;
     var key = vol.love + '|' + vol.dream + '|' + partial;

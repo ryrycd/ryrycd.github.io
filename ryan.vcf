@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Cokerdem-DePriest;Ryan;;;
+FN:Ryan Cokerdem-DePriest
+ORG:Babson College
+item1.TEL;TYPE=CELL,VOICE,pref:+1 347 464 2995
+item1.X-ABLabel:WhatsApp
+item2.TEL;TYPE=CELL,VOICE:+1 704 249 9818
+item2.X-ABLabel:iMessage
+item3.URL:https://www.linkedin.com/in/ryan-cokerdem-depriest
+item3.X-ABLabel:LinkedIn
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/ryan-cokerdem-depriest
+NOTE:Met at Nido de Águilas (Just ask talk)\, Dec 14 2026. Tell me when they say yes.
+END:VCARD

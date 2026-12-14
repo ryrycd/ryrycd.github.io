@@ -217,7 +217,7 @@ html,body{height:100%;overflow:hidden}
 </div>
 <div id="mini"><button id="mback" type="button">‹ Back</button><button id="mnext" type="button">Next →</button></div>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -710,8 +710,8 @@ html,body{height:100%;overflow:hidden}
   function renderScript() {
     var SC = window.SCRIPT || {}, started = deck && deck.on, key = '0:0', head = '';
     if (!deck) head = 'Waiting for the deck on the laptop';
-    else if (!started) head = 'Start screen · NEXT plays the alligator';
-    else if (/standby/i.test(deck.n || '')) head = 'Black screen · NEXT plays the alligator';
+    else if (!started) head = 'Before you start · your first tap plays the alligator';
+    else if (/standby/i.test(deck.n || '')) head = 'Black screen · your first tap plays the alligator';
     else key = deck.sc + ':' + deck.st;
     var k2 = key + '|' + head + '|' + innerHeight;
     if (k2 === shownKey) return;

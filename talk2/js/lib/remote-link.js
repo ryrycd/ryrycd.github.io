@@ -13,13 +13,15 @@
  */
 (function () {
   'use strict';
+  window.__JARelay = window.__JARelay || Relay;   // reused by class-link.js (the students' laptop channel)
   if (window.__remoteLink) return;
   var Q = new URLSearchParams(location.search);
   if (Q.has('norelay')) return;
   var ROOM = Q.get('room') || 'ja2-Mexum7stOJo4uLlj7usPC3ha6O';
 
   /* ================= relay (identical block in remote/index.html) ================= */
-  function Relay(side, room, onMsg, onChange) {
+  function Relay(side, room, onMsg, onChange, opts) {
+    opts = opts || {};
     var other = side === 'd' ? 'r' : 'd';
     var BROKERS = [
       { k: 'h', name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
@@ -116,24 +118,25 @@
       return false;
     };
     // mode 'mqtt' = brokers only; 'both' = brokers + ntfy. Falls back to ntfy when no broker is up (unless mqttOnly).
-    R.send = function (obj, mode) {
+    // retain: the brokers keep it for late subscribers, and ntfy caches it (12 h) for polling.
+    R.send = function (obj, mode, retain) {
       obj.m = R.mask();
       var s = JSON.stringify(obj), sent = 0, payload = Array.prototype.slice.call(enc.encode(s));
       BROKERS.forEach(function (b) {
-        if (b.st === 'ok' && b.ws && b.ws.readyState === 1) { try { b.ws.send(pkt(0x30, str(TOP_OUT).concat(payload))); sent++; } catch (e) { } }
+        if (b.st === 'ok' && b.ws && b.ws.readyState === 1) { try { b.ws.send(pkt(retain ? 0x31 : 0x30, str(TOP_OUT).concat(payload))); sent++; } catch (e) { } }
       });
       var viaN = mode === 'both' || (!sent && mode !== 'mqttOnly');
       if (viaN) {
         R.count.ntfy++;
-        fetch(NTFY + '?cache=no', { method: 'POST', body: s }).then(function (r) { R.ntfyErr = r.ok ? '' : ('ntfy ' + r.status); onChange(); })
+        fetch(retain ? NTFY : NTFY + '?cache=no', { method: 'POST', body: s }).then(function (r) { R.ntfyErr = r.ok ? '' : ('ntfy ' + r.status); onChange(); })
           .catch(function () { R.ntfyErr = 'ntfy send failed'; onChange(); });
       }
       if (sent || viaN) R.count.msgs++;
       return sent;
     };
-    R.wake = function () { BROKERS.forEach(function (b) { if (!b.ws || b.ws.readyState > 1) open(b); }); if (!es || es.readyState === 2) ntfyOpen(); };
+    R.wake = function () { BROKERS.forEach(function (b) { if (!b.ws || b.ws.readyState > 1) open(b); }); if (!opts.noSse && (!es || es.readyState === 2)) ntfyOpen(); };
     BROKERS.forEach(open);
-    ntfyOpen();
+    if (!opts.noSse) ntfyOpen(); else R.ntfy = 'off';
     return R;
   }
   /* ================= end relay ================= */

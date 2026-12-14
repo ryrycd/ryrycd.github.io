@@ -29,7 +29,17 @@
   .s17-fl .pin{position:absolute;top:92px;width:8px;height:16px;border-radius:3px;background:#b9ad95;z-index:6}
   .s17-clock.red .h span{color:#D33A2C}
   .s17-colon{width:40px;height:200px;display:flex;flex-direction:column;justify-content:center;gap:40px;align-items:center}
-  .s17-colon i{width:24px;height:24px;border-radius:50%;background:#1C1A16}
+.s17-colon i{width:24px;height:24px;border-radius:50%;background:#1C1A16}
+  .s17-url{position:absolute;left:420px;top:978px;width:1080px;height:86px;display:flex;align-items:center;justify-content:center;gap:26px;z-index:16;
+    background:#1C1A16;border-radius:20px;box-shadow:0 18px 30px rgba(60,40,10,.25)}
+  .s17-url .k{font:700 26px/1 Archivo;letter-spacing:.2em;color:#F6D9CF}
+  .s17-url .u{font:800 62px/1 Archivo;font-stretch:76%;color:#FBF6EA;white-space:nowrap}
+  .s17-url .u b{color:#FF6B57;font-weight:900}
+  .s17-cnt{position:absolute;right:40px;top:800px;width:310px;padding:18px 0 22px;text-align:center;z-index:45;background:#1C1A16;border-radius:22px;box-shadow:0 20px 34px rgba(60,40,10,.3)}
+  .s17-cnt .n{font:900 150px/1 Archivo;font-stretch:72%;color:#FF6B57}
+  .s17-cnt .l{margin-top:4px;font:800 32px/1 Archivo;font-stretch:80%;letter-spacing:.08em;color:#FBF6EA}
+  .s17-done{position:absolute;left:0;top:0;width:200px;height:86px;background:#FBF6EA;border-radius:8px;box-shadow:inset -40px 0 0 #D33A2C,0 12px 20px rgba(60,40,10,.2);z-index:44;will-change:transform}
+  .s17-done b{position:absolute;left:16px;top:18px;padding:6px 10px 4px;border:4px solid #D33A2C;border-radius:6px;font:900 34px/1 Archivo;font-stretch:72%;letter-spacing:.06em;color:#D33A2C;transform:rotate(-8deg)}
   .s17-clock.red .s17-colon i{background:#D33A2C}
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -69,6 +79,27 @@
         { x: left ? R(40, 130) : R(1530, 1620), y: R(140, 940), rotation: R(-16, 16), duration: 0.8, ease: 'power3.out' });
     });
     if (off) c.onClear(off);
+
+    /* laptops: ryrycd.github.io/ask, and every finished ask flies in as a stamped ticket (counted, never shown) */
+    const urlBar = c.el('div', 's17-url', c.world, '<span class="k">ON YOUR LAPTOP</span><span class="u">ryrycd.github.io<b>/ask</b></span>', 'opacity:0');
+    const cnt = c.el('div', 's17-cnt', c.world, '<div class="n">0</div><div class="l">ASKS WRITTEN</div>', 'opacity:0');
+    const cntN = cnt.querySelector('.n'), cntL = cnt.querySelector('.l');
+    let shown = 0, cntOn = false, flying = 0;
+    function showCount(n) {
+      if (!alive) return;
+      if (!cntOn) { cntOn = true; gsap.fromTo(cnt, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power4.in' }); }
+      cntN.textContent = n; cntL.textContent = n === 1 ? 'ASK WRITTEN' : 'ASKS WRITTEN';
+      gsap.fromTo(cntN, { scale: 1.35 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' });
+      if (flying > 14) return;
+      flying++;
+      const d = c.el('div', 's17-done', c.world, '<b>ASKED</b>');
+      const k = n % 9;
+      gsap.fromTo(d, { x: R(700, 1100), y: 1150, rotation: R(-60, 60) },
+        { x: 1560 + R(-40, 60), y: 520 + R(-60, 160) - k * 6, rotation: R(-20, 20), duration: 0.9, ease: 'power3.out', onComplete: () => { flying--; } });
+    }
+    const offA = c.on && c.on('asked', e => { if (e && e.n > shown) { shown = e.n; showCount(shown); } });
+    if (offA) c.onClear(offA);
+    const syncCount = () => { const n = window.CLASS ? CLASS.count() : 0; if (n > shown) { shown = n; showCount(n); } };
 
     /* the ASK ticket */
     const slot = c.el('div', 's17-slot', c.world, '', 'opacity:0');
@@ -138,7 +169,9 @@
             .to(ask, { y: 0, duration: 2.0, ease: 'steps(14)' }, 1.0)
             .to(ask, { y: 8, duration: 0.15, ease: 'power2.out' }, 3.0)
             .to(slot, { opacity: 0, y: -20, duration: 0.4 }, 3.2)
-            .fromTo(rowEls, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out', stagger: 0.18 }, 1.2);
+            .fromTo(rowEls, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out', stagger: 0.18 }, 1.2)
+            .fromTo(urlBar, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)' }, 2.6)
+            .add(syncCount, 3.2);
         } },
       { cue: 'You have three minutes', hold: 185, run() {
           settle();
@@ -147,6 +180,8 @@
             .fromTo(clock, { opacity: 1, y: -320 }, { y: 0, duration: 0.7, ease: 'back.out(1.4)' }, 0.3)
             .add(() => c.shake(10), 0.75)
             .add(startClock, 0.8);
+          gsap.set(urlBar, { opacity: 1, y: 0 });
+          syncCount();
         } },
     ];
   });

@@ -96,13 +96,33 @@ DECK.addScene('Live Claude', ctx => {
 .s16-res .ft{position:absolute;left:0;right:0;bottom:0;height:230px;display:flex;align-items:center;gap:28px}
 .s16-res .ct{flex:1;font:500 32px/1.25 Archivo;color:#3D3D3A;overflow:hidden;max-height:220px}
 .s16-res .ct b{display:block;font:700 40px/1.2 Archivo;color:#C96442;margin-bottom:6px}
-.s16-res .qr{flex:none;width:230px;height:230px;background:#fff;border-radius:18px;padding:12px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(31,30,29,.12)}
-.s16-res .qr svg{width:100%;height:100%;display:block}
-.s16-bigw{position:absolute;left:1130px;top:70px;width:740px;height:960px;z-index:60;pointer-events:none}
+.s16-res .qr{flex:none;width:330px;height:200px;background:#fff;border-radius:18px;padding:22px 24px;box-sizing:border-box;box-shadow:0 0 0 3px #D97757}
+.s16-res .qr .k{font:700 22px/1 Archivo;letter-spacing:.2em;color:#C96442}
+.s16-res .qr .h{margin-top:16px;font:800 38px/1 Archivo;font-stretch:80%;color:#141413}
+.s16-res .qr .a{font:900 84px/1 Archivo;font-stretch:72%;color:#C96442}
+.s16-bigw{position:absolute;left:1070px;top:60px;width:820px;height:980px;z-index:60;pointer-events:none}
+.s16-lap{position:absolute;left:30px;top:20px;width:760px;height:560px;filter:drop-shadow(0 50px 60px rgba(40,25,10,.4))}
+.s16-lap .scr{position:absolute;left:40px;top:0;width:680px;height:470px;background:#1C1A16;border-radius:30px 30px 8px 8px;padding:24px 24px 30px;box-sizing:border-box}
+.s16-lap .win{position:relative;width:100%;height:100%;background:#EFE7D6;border-radius:10px;overflow:hidden}
+.s16-lap .bar{display:flex;align-items:center;gap:10px;height:62px;padding:0 16px;background:#fff;border-bottom:2px solid rgba(31,30,29,.12)}
+.s16-lap .bar i{width:14px;height:14px;border-radius:50%;background:#e2dccf}
+.s16-lap .bar span{flex:1;margin-left:10px;height:42px;border-radius:21px;background:#F0EEE6;display:flex;align-items:center;padding:0 20px;font:700 28px/1 Archivo;color:#141413;white-space:nowrap}
+.s16-lap .bar span b{color:#C96442;font-weight:900}
+.s16-lap .bar span u{display:inline-block;width:3px;height:30px;background:#C96442;margin-left:3px;text-decoration:none;animation:s16blink .6s steps(1) infinite}
+.s16-lap .pg{position:absolute;left:60px;right:60px;top:92px;bottom:20px;background:#FBF6EA;border-radius:6px;padding:26px 30px;box-shadow:0 14px 24px rgba(60,40,10,.18)}
+.s16-lap .pg .k{font:700 18px/1 Archivo;letter-spacing:.24em;color:#D33A2C}
+.s16-lap .pg .w{margin-top:10px;font:600 46px/1.05 'Source Serif',serif;color:#141413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s16-lap .pg .ln{height:12px;border-radius:6px;background:#ddd3c0;margin-top:16px}
+.s16-lap .pg .bt{position:absolute;left:30px;bottom:22px;padding:12px 22px;border-radius:12px;background:#1C1A16;color:#FBF6EA;font:700 24px/1 Archivo}
+.s16-lap .base{position:absolute;left:0;right:0;top:470px;height:34px;background:linear-gradient(#d9d3c6,#b9b2a3);border-radius:4px 4px 26px 26px}
+.s16-lap .base:after{content:"";position:absolute;left:50%;top:0;width:130px;height:12px;margin-left:-65px;background:#a39c8e;border-radius:0 0 10px 10px}
+.s16-url{position:absolute;left:0;right:0;top:560px;text-align:center;white-space:nowrap;font:800 92px/1 Archivo;font-stretch:72%;color:#141413;text-shadow:0 0 30px #EFE7D6}
+.s16-url b{color:#C96442;font-weight:900}
+.s16-lapk{position:absolute;left:0;right:0;top:520px;text-align:center;font:700 30px/1 Archivo;letter-spacing:.24em;color:#C96442}
 .s16-bigw .s16-big{position:absolute;left:40px;top:0;width:660px;height:660px;background:#fff;border-radius:34px;padding:40px;box-sizing:border-box;
   box-shadow:0 60px 100px rgba(40,25,10,.4),0 0 0 6px #D97757}
 .s16-bigw .s16-big svg{width:100%;height:100%;display:block}
-.s16-bigw .s16-scan{position:absolute;left:0;right:0;top:720px;white-space:nowrap;text-align:center;font:500 96px/1 'Bodoni Moda',serif;letter-spacing:-.03em;color:#1C1A16;text-shadow:0 0 30px #EFE7D6}
+.s16-bigw .s16-scan{position:absolute;left:0;right:0;top:690px;white-space:nowrap;text-align:center;font:500 96px/1 'Bodoni Moda',serif;letter-spacing:-.03em;color:#1C1A16;text-shadow:0 0 30px #EFE7D6}
 .s16-bigw .s16-scan b{font-weight:500;font-style:italic;color:#C96442}
 .s16-vt .lab{font-size:46px !important;top:22px !important}
 .s16-vt .stub{font:700 34px Archivo !important}
@@ -400,7 +420,8 @@ DECK.addScene('Live Claude', ctx => {
     const art = resEl.querySelector('.art'), msg = resEl.querySelector('.msg'), qrBox = resEl.querySelector('.qr');
     nm.textContent = name; ro.textContent = r.role || ''; wy.textContent = r.why || '';
     resEl.querySelector('.at').textContent = 'Message to ' + name;
-    resEl.querySelector('.ct').innerHTML = contact ? '<b>Send it to</b>' + esc(contact) : '<b>Scan to send</b>';
+    resEl.querySelector('.ct').innerHTML = contact ? '<b>Send it to</b>' + esc(contact) : '<b>Open it on your laptop</b>';
+    if (window.CLASS) { try { CLASS.publishLive(r, vol); } catch (e) { } }
     // fit everything (left column 700 px wide)
     fitText(nm, 118, 56, 250);
     const nmH = nm.offsetHeight;
@@ -410,8 +431,7 @@ DECK.addScene('Live Claude', ctx => {
     msg.textContent = text;
     const mfs = fitText(msg, 46, 28, 660);
     msg.innerHTML = '';
-    const drawQR = () => { const svg = window.LIVE && r.url ? LIVE.qrSvg(r.url) : ''; qrBox.innerHTML = svg; return svg; };
-    if (!drawQR() && window.LIVE) LIVE.ensureQR().then(drawQR);
+    qrBox.innerHTML = '<div class="k">ON YOUR LAPTOP</div><div class="h">ryrycd.github.io</div><div class="a">/ask</div>';
     gsap.set(qrBox, { opacity: 0, scale: 0.6 });
 
     const tl = resultTl = gsap.timeline({ delay: 0.3 });
@@ -436,10 +456,20 @@ DECK.addScene('Live Claude', ctx => {
     if (!result || bigQR || bigBusy) return;
     bigBusy = true;
     if (resultTl && resultTl.progress() < 1) { resultTl.progress(1); }
-    const svg = window.LIVE && result.url ? LIVE.qrSvg(result.url) : '';
     bigQR = el('div', 's16-bigw', world, '');
-    const box = el('div', 's16-big', bigQR, svg);
-    el('div', 's16-scan', bigQR, 'Scan it. <b>Send it.</b>');
+    const lap = el('div', 's16-lap', bigQR, `<div class="scr"><div class="win">
+        <div class="bar"><i></i><i></i><i></i><span class="ty"></span></div>
+        <div class="pg"><div class="k">MESSAGE TO</div><div class="w"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:62%"></div><div class="bt">Copy message</div></div>
+      </div></div><div class="base"></div>`);
+    lap.querySelector('.w').textContent = String(result.person || '');
+    el('div', 's16-url', bigQR, 'ryrycd.github.io<b>/ask</b>');
+    el('div', 's16-scan', bigQR, 'Open it. <b>Send it.</b>');
+    const ty = lap.querySelector('.ty'), pg = lap.querySelector('.pg'), URL_T = 'ryrycd.github.io/ask', tyo = { n: 0 };
+    gsap.set(pg, { opacity: 0, y: 40 });
+    gsap.to(tyo, { n: URL_T.length, duration: 1.1, delay: 0.6, ease: 'none', onUpdate: () => {
+      const k = Math.round(tyo.n), t = URL_T.slice(0, k);
+      ty.innerHTML = (k > 16 ? esc(t.slice(0, 16)) + '<b>' + esc(t.slice(16)) + '</b>' : esc(t)) + '<u></u>'; } });
+    gsap.to(pg, { opacity: 1, y: 0, duration: 0.6, delay: 1.9, ease: 'back.out(1.6)' });
     const qb = resEl && resEl.querySelector('.qr');
     gsap.fromTo(bigQR, { x: 300, y: 380, scale: 0.4, rotation: 8, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: -2, opacity: 1, duration: 0.9, ease: 'power4.out' });
     if (qb) gsap.to(qb, { opacity: 0.2, duration: 0.4 });

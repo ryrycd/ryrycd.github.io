@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFE7D6">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Just ask · Your turn</title>
+<meta name="description" content="Write your ask. Send it tonight. Tell Ryan when they say yes.">
+<meta property="og:title" content="Just ask">
+<meta property="og:description" content="Write your ask. Send it tonight. Tell Ryan when they say yes.">
+<meta property="og:image" content="https://ryrycd.github.io/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='7' fill='%23FBF6EA' stroke='%231C1A16' stroke-width='3'/%3E%3Ccircle cx='4' cy='32' r='7' fill='%23EFE7D6' stroke='%231C1A16' stroke-width='3'/%3E%3Ccircle cx='60' cy='32' r='7' fill='%23EFE7D6' stroke='%231C1A16' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23D33A2C' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&display=swap">
+<style>
+:root{--bg:#EFE7D6;--stock:#FBF6EA;--ink:#1C1A16;--red:#D33A2C;--muted:#8E8574;--pink:#F6D9CF;
+  --serif:"Fraunces",Georgia,serif;--cond:"Archivo","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--serif);font-variation-settings:"opsz" 144;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:40px 18px 60px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.3;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1;width:min(680px,100%)}
+.kicker{display:flex;justify-content:space-between;margin:0 4px 10px;font:800 13px var(--cond);font-stretch:72%;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.kicker b{color:var(--red);font-weight:900}
+h1{font-weight:400;font-size:clamp(64px,13vw,112px);line-height:.9;letter-spacing:-.05em;margin:6px 0 8px}
+h1 i{font-weight:300;color:var(--red)}
+.sub{font-size:21px;line-height:1.35;font-variation-settings:"opsz" 24;color:#4b453b;margin-bottom:30px}
+h2{font:900 15px var(--cond);font-stretch:72%;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin:0 4px 12px}
+section{margin-top:34px}
+
+/* the live demo card */
+.live{background:var(--ink);color:var(--stock);border-radius:18px;padding:24px 26px;box-shadow:0 22px 40px rgba(40,25,10,.28)}
+.live .lk{display:flex;align-items:center;gap:10px;font:800 13px var(--cond);font-stretch:76%;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.live .dot{width:10px;height:10px;border-radius:50%;background:#FF6B57;box-shadow:0 0 0 0 rgba(255,107,87,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,107,87,0)}100%{box-shadow:0 0 0 0 rgba(255,107,87,0)}}
+.live .lh{margin-top:12px;font-size:20px;color:#d9cfbd}
+.live .lh b{display:block;margin-top:2px;font-size:clamp(32px,6vw,46px);font-weight:560;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.live .lr{margin-top:6px;font-style:italic;font-size:18px;color:#cfc5b2;font-variation-settings:"opsz" 14}
+.live .open{margin-top:18px}
+.earlier{margin-top:16px;font-size:16px;color:#cfc5b2}
+.earlier summary{cursor:pointer;font:800 13px var(--cond);font-stretch:76%;letter-spacing:.2em;text-transform:uppercase}
+.earlier button{display:block;margin-top:8px;background:none;border:0;color:#fff;font:inherit;font-size:18px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+
+/* letter */
+.letter{position:relative;background:var(--stock);border-radius:6px;padding:34px 34px 30px 60px;margin-top:18px;color:var(--ink);transform:rotate(-.5deg);
+  filter:drop-shadow(0 24px 30px rgba(60,40,10,.2)) drop-shadow(0 2px 2px rgba(60,40,10,.14))}
+.letter::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:1.5px;background:var(--red);opacity:.55}
+.letter .to{font:800 13px var(--cond);font-stretch:72%;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.letter .who{display:block;margin:4px 0 2px;font-size:30px;font-weight:560;line-height:1.1;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.letter .role{font-style:italic;font-size:17px;color:#5d564a;font-variation-settings:"opsz" 14}
+.letter .msg{margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(28,26,22,.16);white-space:pre-wrap;overflow-wrap:anywhere;
+  font-size:20px;line-height:34px;font-weight:380;font-variation-settings:"opsz" 18}
+.letter .stamp{position:absolute;right:22px;top:22px;padding:8px 12px 6px;border:3.5px solid var(--red);border-radius:6px;color:var(--red);
+  font:900 26px/1 var(--cond);font-stretch:68%;letter-spacing:.07em;transform:rotate(-12deg);opacity:0;mix-blend-mode:multiply}
+.letter .stamp.hit{animation:slam .4s cubic-bezier(.5,0,.6,1.3) both}
+@keyframes slam{0%{opacity:0;transform:translateY(-20px) rotate(-24deg) scale(2.3)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
+
+/* the ask ticket */
+.ticket{position:relative;background:var(--stock);border-radius:18px;padding:30px 34px 34px;
+  filter:drop-shadow(0 24px 34px rgba(60,40,10,.2)) drop-shadow(0 2px 2px rgba(60,40,10,.14));
+  -webkit-mask:radial-gradient(circle at 0 78px,#0000 16px,#000 16.5px),radial-gradient(circle at 100% 78px,#0000 16px,#000 16.5px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ticket .hd{display:flex;justify-content:space-between;font:800 14px var(--cond);font-stretch:76%;letter-spacing:.26em;color:var(--muted)}
+.ticket .hd b{color:var(--red)}
+.ticket .perf{margin:22px -10px 8px;border-top:3px dotted #d6cbb4}
+.row{display:grid;grid-template-columns:44px 1fr;column-gap:8px;margin-top:22px}
+.row .n{grid-row:1/3;font:900 46px/1 var(--cond);font-stretch:72%;color:var(--red)}
+.row label{font:900 26px/1.05 var(--cond);font-stretch:72%;letter-spacing:.02em;text-transform:uppercase}
+.row input,.row textarea{margin-top:8px;width:100%;border:0;border-bottom:3px solid var(--ink);background:transparent;padding:6px 2px 8px;
+  font:420 23px/1.35 var(--serif);font-variation-settings:"opsz" 24;color:var(--ink);resize:none;outline:none;border-radius:0}
+.row input:focus,.row textarea:focus{border-bottom-color:var(--red)}
+.row input::placeholder,.row textarea::placeholder{color:#b3a993;font-style:italic}
+.row .hint{grid-column:2;margin-top:6px;font-size:15px;font-style:italic;color:var(--muted);font-variation-settings:"opsz" 14}
+.name{margin-top:26px;display:flex;align-items:center;gap:12px;font:800 14px var(--cond);font-stretch:76%;letter-spacing:.2em;color:var(--muted)}
+.name input{flex:1;border:0;border-bottom:2px dashed rgba(28,26,22,.35);background:transparent;padding:4px 2px;font:420 19px var(--serif);color:var(--ink);outline:none}
+
+/* buttons */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 18px;width:100%;
+  font:600 20px/1.1 var(--serif);font-variation-settings:"opsz" 40;border:2px solid var(--ink);border-radius:14px;background:var(--stock);color:var(--ink);
+  text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .2s;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:hover{background:#fff}
+.btn.primary{background:var(--ink);color:var(--stock)}
+.btn.primary:hover{background:#000}
+.btn.red{background:var(--red);color:#fff;border-color:var(--ink)}
+.btn.wide{grid-column:1/-1}
+.live .btn{border-color:var(--stock);box-shadow:0 4px 0 #000}
+.btn.big{min-height:66px;font-size:22px;margin-top:28px}
+.tell{background:var(--stock);border-radius:18px;padding:26px 26px 24px;box-shadow:0 14px 26px rgba(60,40,10,.12)}
+.tell p{font-size:34px;line-height:1.02;letter-spacing:-.03em}
+.tell p i{font-weight:300;color:var(--red)}
+.tell .s{margin-top:8px;font-size:17px;color:#5d564a;font-variation-settings:"opsz" 14}
+.tell .btns{grid-template-columns:1fr 1fr 1fr}
+.tell a.card{display:block;margin-top:16px;text-align:center;font:800 13px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,160%);background:var(--ink);color:var(--stock);padding:13px 18px;border-radius:12px;
+  font-size:16px;box-shadow:0 14px 30px rgba(40,30,10,.3);transition:transform .35s cubic-bezier(.2,1.4,.4,1);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (max-width:560px){.btns,.tell .btns{grid-template-columns:1fr}.ticket{padding:26px 22px 28px}.letter{padding:28px 22px 24px 46px}.letter::before{left:30px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker"><span><b>Just ask</b> · Nido de Águilas</span><span>Ryan Cokerdem-DePriest</span></p>
+  <h1>Just <i>ask.</i></h1>
+  <p class="sub">Fill in your ticket, and this page writes the message for you. Send it tonight.</p>
+
+  <section id="liveSec" hidden>
+    <div class="live">
+      <div class="lk"><span class="dot"></span><span id="lk">From the stage</span></div>
+      <div class="lh">Claude found <b id="lp"></b></div>
+      <div class="lr" id="lr"></div>
+      <button class="btn open" id="lopen" type="button">Open the message</button>
+      <div id="lbody" hidden></div>
+      <details class="earlier" id="earlier" hidden><summary>Earlier today</summary><div id="elist"></div></details>
+    </div>
+  </section>
+
+  <section id="formSec">
+    <h2>Your turn · three minutes</h2>
+    <form class="ticket" id="f" autocomplete="off">
+      <div class="hd"><span>ADMIT ONE</span><b>YOUR ASK</b></div>
+      <div class="perf"></div>
+      <div class="row"><div class="n">1</div><label for="q1">I love</label><input id="q1" maxlength="120" placeholder="football"></div>
+      <div class="row"><div class="n">2</div><label for="q2">The crazy version</label><input id="q2" maxlength="200" placeholder="play one match with Colo-Colo"></div>
+      <div class="row"><div class="n">3</div><label for="q3">The one person who could say yes</label><input id="q3" maxlength="160" placeholder="the head coach of Colo-Colo"><div class="hint">Stuck? Think of one thing at Nido you would change. Who gets to decide that?</div></div>
+      <div class="row"><div class="n">4</div><label for="q4">My ask</label><textarea id="q4" rows="3" maxlength="600" placeholder="Could I train with your team for one day?"></textarea></div>
+      <div class="name">YOUR NAME <input id="nm" maxlength="60" placeholder="for the end of the message"></div>
+      <button class="btn primary big wide" type="submit" id="go">Done. Write my message →</button>
+    </form>
+  </section>
+
+  <section id="outSec" hidden>
+    <h2>Your message · send it tonight</h2>
+    <div id="out"></div>
+  </section>
+
+  <section>
+    <div class="tell">
+      <p>Tell Ryan when <i>they say yes.</i></p>
+      <div class="s">Or when they say no. He wants to hear every single one.</div>
+      <div class="btns">
+        <a class="btn" id="wa" href="https://wa.me/13474642995" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="sms:+17042499818">iMessage</a>
+        <a class="btn" href="https://www.linkedin.com/in/ryan-cokerdem-depriest" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <a class="card" href="https://ryrycd.github.io/">Ryan's contact card</a>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var Q = new URLSearchParams(location.search);
+  var TOPIC = Q.get('t') || 'nido-ask-Hq3v8ZkT2m';
+  var LIVE_SCENE = 15, FRESH = 45 * 60000;
+  var MINE = 'ja-ask-mine', SEEN = 'ja-ask-seen';
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var tt; function toast(s) { var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  function copy(s) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s).then(function () { return true; }, function () { return fallback(s); });
+    return Promise.resolve(fallback(s));
+    function fallback(x) { var ok = false; try { var a = document.createElement('textarea'); a.value = x; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); ok = document.execCommand('copy'); a.remove(); } catch (e) { } return ok; }
+  }
+  function ago(t) { var m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m === 1 ? '1 min ago' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
+
+  /* a letter with Copy / Email buttons */
+  function letter(o) {
+    var w = document.createElement('div');
+    w.innerHTML = '<article class="letter"><div class="stamp">COPIED</div><div class="to">To</div><span class="who"></span><div class="role"></div><div class="msg"></div></article>' +
+      '<div class="btns"><button class="btn primary" type="button" data-a="copy">Copy message</button><a class="btn" data-a="mail" target="_blank" rel="noopener">Open in email</a>' +
+      (o.u ? '<a class="btn wide" data-a="contact" target="_blank" rel="noopener"></a>' : '') + '</div>';
+    w.querySelector('.who').textContent = o.p || 'Your person';
+    var role = w.querySelector('.role'); role.textContent = o.r || ''; if (!o.r) role.remove();
+    w.querySelector('.msg').textContent = o.m || '';
+    var mail = w.querySelector('[data-a=mail]');
+    mail.href = 'mailto:?subject=' + encodeURIComponent('My ask' + (o.p ? ' for ' + o.p : '')) + '&body=' + encodeURIComponent(o.m || '');
+    var ct = w.querySelector('[data-a=contact]');
+    if (ct) { ct.href = /^https?:\/\//i.test(o.u) ? o.u : 'https://' + o.u; ct.textContent = 'Find ' + (o.c || 'their contact') + ' →'; }
+    w.querySelector('[data-a=copy]').addEventListener('click', function () {
+      var b = this, st = w.querySelector('.stamp');
+      copy(o.m || '').then(function (ok) {
+        if (!ok) { toast('Select the message and copy it by hand.'); return; }
+        b.textContent = 'Copied!'; st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit');
+        toast('Copied. Paste it into an email or a DM tonight.');
+        setTimeout(function () { b.textContent = 'Copy message'; }, 2600);
+      });
+    });
+    return w;
+  }
+
+  /* ---------- the student's own ask ---------- */
+  var F = ['q1', 'q2', 'q3', 'q4', 'nm'];
+  function vals() { var o = {}; F.forEach(function (k) { o[k] = $(k).value.trim(); }); return o; }
+  function draft(v) {
+    var who = v.q3 ? v.q3.replace(/^the\s+/i, 'the ') : '';
+    var hi = 'Hi' + (who && !/^(the|a|an|my|our)\b/i.test(who) ? ' ' + who : '') + ',';
+    var me = v.nm || '[Your name]';
+    var ask = v.q4 || ''; if (ask && !/[.?!]$/.test(ask)) ask += '?';
+    var lines = [hi, '',
+      'My name is ' + me + ', and I\'m a student at Nido de Águilas in Santiago, Chile.' +
+        (v.q1 ? ' I love ' + v.q1.replace(/[.!]+$/, '') + '.' : '') +
+        (v.q2 ? ' My crazy idea: ' + v.q2.replace(/[.!]+$/, '') + '.' : ''),
+      ''];
+    if (ask) lines.push(ask, '');
+    lines.push('I know it\'s a big ask. The worst you can say is no, so I\'m asking.', '', 'Thank you,', me);
+    return lines.join('\n');
+  }
+  function myId() { var id = localStorage.getItem('ja-ask-id'); if (!id) { id = Math.random().toString(36).slice(2, 12); try { localStorage.setItem('ja-ask-id', id); } catch (e) { } } return id; }
+  try { var saved = JSON.parse(localStorage.getItem(MINE) || 'null'); if (saved) F.forEach(function (k) { if (saved[k]) $(k).value = saved[k]; }); } catch (e) { }
+  F.forEach(function (k) { $(k).addEventListener('input', function () { try { localStorage.setItem(MINE, JSON.stringify(vals())); } catch (e) { } }); });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = vals();
+    if (!v.q1 && !v.q3 && !v.q4) { toast('Fill in at least who you\'re asking and your ask.'); $('q3').focus(); return; }
+    try { localStorage.setItem(MINE, JSON.stringify(v)); } catch (x) { }
+    var o = { p: v.q3 || 'Your person', m: draft(v) };
+    var out = $('out'); out.innerHTML = ''; out.appendChild(letter(o));
+    $('outSec').hidden = false;
+    var st = out.querySelector('.stamp'); st.textContent = 'ASKED'; setTimeout(function () { st.classList.add('hit'); }, 350);
+    setTimeout(function () { st.textContent = 'COPIED'; }, 1400);
+    $('outSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('wa').href = 'https://wa.me/13474642995?text=' + encodeURIComponent('Hi Ryan! I\'m from Nido. I asked ' + (v.q3 || 'someone') + ': ' + (v.q4 || '') + '\nThey said: ');
+    sendDone();
+  });
+
+  /* ---------- the live demo's message, from the deck ---------- */
+  var items = [], stage = -1, gotMqtt = false, shownAt = 0;
+  function paintLive() {
+    var now = Date.now();
+    items = (items || []).filter(function (x) { return x && (x.p || x.m) && now - (x.at || 0) < 14 * 3600000; });
+    if (!items.length) { $('liveSec').hidden = true; return; }
+    var top = items[0], fresh = now - top.at < FRESH;
+    $('liveSec').hidden = false;
+    $('lk').textContent = fresh ? (stage === LIVE_SCENE ? 'Live now · volunteer, this one is yours' : 'From the stage · ' + ago(top.at)) : 'From the stage · earlier today';
+    $('lp').textContent = top.p || 'your person';
+    $('lr').textContent = [top.r, top.l && top.d ? 'for someone who loves ' + top.l + ' and dreams ' + top.d : ''].filter(Boolean).join(' · ');
+    if (shownAt !== top.at) {
+      shownAt = top.at;
+      var b = $('lbody'); b.innerHTML = ''; b.appendChild(letter(top));
+      var auto = fresh && stage === LIVE_SCENE;
+      b.hidden = !auto; $('lopen').hidden = auto;
+      if (auto) $('liveSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    var el = $('elist'); el.innerHTML = '';
+    items.slice(1).forEach(function (x) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = (x.p || 'A message') + ' · ' + ago(x.at);
+      bt.addEventListener('click', function () { var b = $('lbody'); b.innerHTML = ''; b.appendChild(letter(x)); b.hidden = false; $('lopen').hidden = true; });
+      el.appendChild(bt);
+    });
+    $('earlier').hidden = items.length < 2;
+  }
+  $('lopen').addEventListener('click', function () { $('lbody').hidden = false; this.hidden = true; });
+  function onPub(m) {
+    if (!m || m.t !== 'pub') return;
+    if (typeof m.s === 'number') stage = m.s;
+    if (Array.isArray(m.items)) items = m.items.slice(0, 8);
+    paintLive();
+  }
+  setInterval(paintLive, 30000);
+
+  /* ---------- relay: same public MQTT brokers as the talk's remote, public topic only ---------- */
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  var TOP_IN = 'ja/' + TOPIC + '/d', TOP_OUT = 'ja/' + TOPIC + '/r';
+  var BROKERS = [
+    { k: 'h', url: 'wss://broker.hivemq.com:8884/mqtt' },
+    { k: 'e', url: 'wss://broker.emqx.io:8084/mqtt' },
+    { k: 's', url: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public' }
+  ];
+  function vlen(n) { var o = []; do { var b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 128; o.push(b); } while (n > 0); return o; }
+  function str(s) { var b = enc.encode(s), o = [b.length >> 8, b.length & 255]; for (var i = 0; i < b.length; i++) o.push(b[i]); return o; }
+  function pkt(h, body) { var head = [h].concat(vlen(body.length)), u = new Uint8Array(head.length + body.length); u.set(head); u.set(body, head.length); return u; }
+  function open(b) {
+    var ws; try { ws = new WebSocket(b.url, ['mqtt']); } catch (e) { return retry(b); }
+    b.ws = ws; b.st = 'connecting'; b.buf = new Uint8Array(0); ws.binaryType = 'arraybuffer';
+    ws.onopen = function () {
+      var body = str('MQTT').concat([4, b.user ? 0xC2 : 0x02, 0, 45], str('s' + Math.random().toString(36).slice(2, 12)));
+      if (b.user) body = body.concat(str(b.user), str(b.pass));
+      ws.send(pkt(0x10, body));
+    };
+    ws.onmessage = function (e) { if (b.ws === ws) { try { feed(b, new Uint8Array(e.data)); } catch (x) { } } };
+    ws.onclose = function () { if (b.ws !== ws) return; b.ws = null; b.st = 'off'; clearInterval(b.ping); retry(b); };
+  }
+  function retry(b) { b.ms = Math.min((b.ms || 2000) * 1.8, 30000); setTimeout(function () { open(b); }, b.ms); }
+  function feed(b, a) {
+    var buf = new Uint8Array(b.buf.length + a.length); buf.set(b.buf); buf.set(a, b.buf.length);
+    var off = 0;
+    while (buf.length - off >= 2) {
+      var mul = 1, len = 0, i = off + 1, byte = 0, ok = true;
+      do { if (i >= buf.length || i - off > 4) { ok = false; break; } byte = buf[i++]; len += (byte & 127) * mul; mul *= 128; } while (byte & 128);
+      if (!ok || buf.length < i + len) break;
+      var h = buf[off], type = h >> 4, body = buf.subarray(i, i + len); off = i + len;
+      if (type === 2) { if (body[1] !== 0) { try { b.ws.close(); } catch (e) { } return; } b.ws.send(pkt(0x82, [0, 1].concat(str(TOP_IN), [0]))); }
+      else if (type === 9) { b.st = 'ok'; b.ms = 2000; clearInterval(b.ping); b.ping = setInterval(function () { try { b.ws && b.ws.send(new Uint8Array([0xC0, 0])); } catch (e) { } }, 20000); flushDone(); }
+      else if (type === 3) {
+        var tl = (body[0] << 8) | body[1], p = 2 + tl + (((h >> 1) & 3) ? 2 : 0);
+        if (dec.decode(body.subarray(2, 2 + tl)) !== TOP_IN) continue;
+        try { var m = JSON.parse(dec.decode(body.subarray(p))); gotMqtt = true; onPub(m); } catch (e) { }
+      }
+    }
+    b.buf = buf.slice(off);
+  }
+  var pendingDone = false;
+  function sendDone() { pendingDone = true; flushDone(); }
+  function flushDone() {
+    if (!pendingDone) return;
+    var payload = Array.prototype.slice.call(enc.encode(JSON.stringify({ f: 'r', t: 'done', id: myId() }))), sent = 0;
+    BROKERS.forEach(function (b) { if (b.st === 'ok' && b.ws && b.ws.readyState === 1) { try { b.ws.send(pkt(0x30, str(TOP_OUT).concat(payload))); sent++; } catch (e) { } } });
+    if (sent) pendingDone = false;
+  }
+  BROKERS.forEach(open);
+  // school networks sometimes block the MQTT ports: read the cached copy from ntfy instead
+  function poll() {
+    if (gotMqtt) return;
+    fetch('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=12h').then(function (r) { return r.text(); }).then(function (t) {
+      var last = null;
+      t.split('\n').forEach(function (l) { try { var d = JSON.parse(l); if (d.event === 'message') { var m = JSON.parse(d.message); if (m && m.t === 'pub') last = m; } } catch (e) { } });
+      if (last && !gotMqtt) onPub(last);
+    }).catch(function () { });
+  }
+  setTimeout(poll, 6000); setInterval(poll, 90000);
+  window.__ask = { onPub: onPub, draft: draft, brokers: BROKERS };
+})();
+</script>
+</body>
+</html>

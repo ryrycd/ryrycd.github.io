@@ -21,7 +21,7 @@
   var only = (location.search.match(/only=([\w-]+)/) || [])[1];
   var list = only ? [only] : SCENE_FILES;
   list.forEach(function (f) { document.write('<script src="js/scenes/' + f + '.js"><\/script>'); });
-  ['js/lib/remote-link.js', 'js/lib/listen.js', 'js/lib/live.js'].forEach(function (f) {
+  ['js/lib/remote-link.js', 'js/lib/class-link.js', 'js/lib/listen.js', 'js/lib/live.js'].forEach(function (f) {
     document.write('<script src="' + f + '" onerror="this.remove()"><\/script>');
   });
 })();

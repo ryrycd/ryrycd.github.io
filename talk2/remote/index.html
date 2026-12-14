@@ -116,26 +116,74 @@ details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
 #micbar.need .mi{background:var(--ink);color:#F6D33C}
 #micbar.bad{color:var(--red)}
 #micbar:active{transform:scale(.99)}
+/* ===== script-first layout (Dec 14): the script fills the screen, NEXT / BACK at the bottom, the rest under More ===== */
+html,body{height:100%;overflow:hidden}
+#main{height:100vh;height:100svh;min-height:0;gap:7px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:8px;flex:none}
+.top .tl{flex:1;min-width:0}
+.top .scn{font-size:19px}
+.top .stp{font-size:11.5px;margin-top:2px}
+#main .pills{flex:none;flex-wrap:nowrap;overflow:hidden;gap:4px}
+#main .pill{font-size:11px;padding:3px 8px 3px 6px}
+#mdot{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(28,26,22,.08);color:var(--mute)}
+#mdot svg{width:17px;height:17px;fill:currentColor}
+#mdot.ready{background:var(--ink);color:var(--stock)}
+#mdot.live{background:var(--red);color:var(--stock);animation:pulse 1.2s ease-in-out infinite}
+#mdot.need{background:#F6D33C;color:var(--ink);animation:pulse 1s ease-in-out infinite}
+#more{flex:none;height:38px;padding:0 14px;border-radius:99px;background:var(--stock);font-weight:750;font-size:14.5px;box-shadow:0 0 0 1px var(--line) inset}
+#script{flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--stock);border-radius:16px;padding:14px 16px 12px;box-shadow:0 10px 24px -16px rgba(60,40,10,.35);-webkit-overflow-scrolling:touch}
+#sx{font-family:var(--sans);font-weight:560;line-height:1.33;letter-spacing:-.006em;color:var(--ink)}
+#sx p{margin:0 0 .5em}
+#sx .cu{font-weight:800;background:linear-gradient(transparent 60%,rgba(211,58,44,.22) 60%)}
+#sx .sd{font-style:italic;font-weight:500;color:var(--mute);font-size:.84em}
+#sx .lb{font-size:.64em;font-weight:800;letter-spacing:.1em;color:var(--red);margin-right:.25em}
+#sx .nx{margin-top:.45em;padding-top:.4em;border-top:2px dashed rgba(28,26,22,.2);color:var(--red);font-weight:800;line-height:1.2}
+#sx .nx small{display:block;font-size:.5em;letter-spacing:.16em;font-weight:800;color:var(--mute);margin-bottom:.15em}
+#sx .hd{font-size:.58em;font-weight:800;letter-spacing:.12em;color:var(--red);margin-bottom:.5em;text-transform:uppercase}
+.nav{display:flex;gap:10px;flex:none}
+.nav #back{flex:0 0 30%;height:96px;font-size:18px}
+.nav #next{flex:1;min-height:0;height:96px;padding:0 16px;flex-direction:row;align-items:center;justify-content:center;border-radius:20px}
+.nav #next .big{font-size:48px}
+.nav #next .big .ar{font-size:44px}
+.nav #next .sm{position:absolute;left:10px;right:10px;bottom:6px;margin:0;font-size:11.5px;text-align:center;min-height:0}
+#nlab,#ncue,.hint,#mini{display:none!important}
+#sheet{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:max(10px,env(safe-area-inset-top));transform:translateY(105%);transition:transform .25s ease-out;visibility:hidden}
+#sheet.on{transform:none;visibility:visible}
+#sheet .sh{display:flex;justify-content:space-between;align-items:center;padding:4px 14px 10px}
+#sheet .sh b{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:28px;font-weight:620}
+#shclose{height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--stock);font-weight:800;font-size:16px}
+#sheet .card{margin:0 12px 12px}
+#sheet #micbar{margin:0 12px;width:calc(100% - 24px)}
+#sheet #tools{padding-bottom:40px}
 </style>
 </head>
 <body>
 <div id="main">
+  <div class="top">
+    <div class="tl"><div class="scn" id="scn">Connecting…</div><div class="stp" id="stp"></div></div>
+    <button id="mdot" type="button" aria-label="Phone mic"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.2a7.8 7.8 0 0 0 6.9 7.7V22h1.8v-2.8a7.8 7.8 0 0 0 6.9-7.7z"/></svg></button>
+    <button id="more" type="button">More</button>
+  </div>
   <div class="pills" id="pills"></div>
+  <div id="script"><div id="sx"></div></div>
+  <div class="nav">
+    <button id="back" type="button" aria-label="Back"><span class="ar">‹</span>Back</button>
+    <button id="next" type="button" aria-label="Next">
+      <div class="big"><span id="nbig">Next</span><span class="ar">→</span></div>
+      <div class="lab" id="nlab"></div><div class="cue" id="ncue"></div><div class="sm" id="nsm"></div>
+    </button>
+  </div>
+</div>
+
+<div id="sheet">
+  <div class="sh"><b>More</b><button id="shclose" type="button">Done</button></div>
   <div class="card">
-    <div class="where"><div class="scn" id="scn">Connecting…</div><div class="stp" id="stp"></div></div>
+    
     <div class="dots" id="dots"></div>
     <div class="now" id="now"><span class="lab">Now</span><span id="nowt">—</span></div>
     <div class="claude"><span class="lab">Claude:</span><span id="cl">—</span></div>
   </div>
   <button id="micbar" type="button" aria-label="Phone microphone"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.2a7.8 7.8 0 0 0 6.9 7.7V22h1.8v-2.8a7.8 7.8 0 0 0 6.9-7.7H18z"/></svg></span><span class="mt"><span id="mict">Phone mic</span><small id="mics"></small></span></button>
-  <div class="row"><button id="back" type="button" aria-label="Back"><span class="ar">‹</span>Back</button></div>
-  <button id="next" type="button" aria-label="Next">
-    <div class="big"><span id="nbig">Next</span><span class="ar">→</span></div>
-    <div><div class="lab" id="nlab">Tap when you say</div><div class="cue" id="ncue">…</div><div class="sm" id="nsm"></div></div>
-  </button>
-  <div class="hint">Scroll down for words, volunteer, Claude, mute, reset</div>
-</div>
-
 <div id="tools">
   <section class="sec">
     <h2>Live Claude</h2>
@@ -166,8 +214,10 @@ details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
   <div class="meta" id="meta"></div>
 </div>
 
+</div>
 <div id="mini"><button id="mback" type="button">‹ Back</button><button id="mnext" type="button">Next →</button></div>
 
+<script src="script.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -464,6 +514,7 @@ details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
     $('nbig').textContent = big; $('nlab').textContent = lab;
     $('ncue').textContent = cue && cue !== 'Start the deck' && cue !== 'Nothing after this' && cue !== '…' ? '“' + cue + '”' : cue;
     $('nsm').textContent = sm;
+    renderScript();
     $('mnext').className = late ? 'warn' : '';
     $('mnext').textContent = late ? 'Tap again →' : (atEnd ? 'End' : 'Next →');
     $('back').className = pb.length ? 'sending' : '';
@@ -620,6 +671,7 @@ details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
     if (mic.err === 'network' && mic.want && SR) sm = 'Mic needs internet: check Wi-Fi';
     if (mic.err === 'nomic' && mic.want && SR) sm = 'No microphone found';
     b.className = cls; $('mict').textContent = t; $('mics').textContent = sm;
+    var md = $('mdot'); if (md) md.className = cls;
   }
   // heartbeat + keep it running while wanted
   setInterval(function () {
@@ -647,6 +699,43 @@ details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
   });
   addEventListener('online', function () { relay.wake(); helloSoon(); });
   addEventListener('pageshow', function (e) { if (e.persisted) { relay.wake(); helloSoon(); } });
+
+  /* ---------- script-first view: the words for this step, then where the next tap goes ---------- */
+  var shownKey = '';
+  function fmtScript(t, b) {
+    var h = (b ? '<span class="cu">' + esc(t.slice(0, b)) + '</span>' : '') + esc(t.slice(b));
+    h = h.replace(/⟨([\s\S]*?)⟩/g, '<span class="sd">$1</span>').replace(/⟪([\s\S]*?)⟫/g, '<span class="lb">$1</span>');
+    return h.split(/\n\n+/).map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  }
+  function renderScript() {
+    var SC = window.SCRIPT || {}, started = deck && deck.on, key = '0:0', head = '';
+    if (!deck) head = 'Waiting for the deck on the laptop';
+    else if (!started) head = 'Start screen · NEXT plays the alligator';
+    else if (/standby/i.test(deck.n || '')) head = 'Black screen · NEXT plays the alligator';
+    else key = deck.sc + ':' + deck.st;
+    var k2 = key + '|' + head + '|' + innerHeight;
+    if (k2 === shownKey) return;
+    shownKey = k2;
+    var c = SC[key], h = head ? '<div class="hd">' + esc(head) + '</div>' : '';
+    if (c) {
+      h += fmtScript(c.t, c.t.charAt(0) === '⟪' ? 0 : (c.b || 0));
+      h += c.n ? '<div class="nx"><small>TAP NEXT AT</small>“' + esc(c.n) + '”</div>' : '<div class="nx"><small>THE END</small>That’s the last slide.</div>';
+    } else if (deck && deck.cue) {
+      h += '<p>' + esc(deck.cue) + '</p>' + (deck.nx ? '<div class="nx"><small>TAP NEXT AT</small>“' + esc(deck.nx) + '”</div>' : '');
+    }
+    $('sx').innerHTML = h;
+    $('script').scrollTop = 0;
+    fitScript();
+  }
+  function fitScript() {
+    var box = $('script'), sx = $('sx'), f = 34, avail = box.clientHeight - 26;
+    sx.style.fontSize = f + 'px';
+    while (f > 15 && sx.scrollHeight > avail) { f -= 1; sx.style.fontSize = f + 'px'; }
+  }
+  addEventListener('resize', function () { shownKey = ''; renderScript(); });
+  $('more').addEventListener('click', function () { $('sheet').classList.add('on'); });
+  $('shclose').addEventListener('click', function () { $('sheet').classList.remove('on'); });
+  $('mdot').addEventListener('click', function () { $('micbar').click(); });
 
   /* ---------- mini NEXT bar when the big one is scrolled away ---------- */
   if ('IntersectionObserver' in window) {

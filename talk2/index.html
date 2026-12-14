@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just ask</title>
+<link rel="stylesheet" href="css/deck.css">
+</head><body>
+<div id="stage"><div id="paper"></div><div id="camF"><div id="camS"><div id="world"></div></div></div><div id="overlay"></div></div>
+<div id="start">click to start</div>
+<div id="hint">click / → next · ← back · F full screen · M sound · A autoplay</div>
+<div id="hud"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/claude-ui.js" onerror="this.remove()"></script>
+<script src="js/scene-list.js"></script>
+<script>
+/* Load scene files in order (sync, so order is kept). ?only=05-astroscale loads just one, for building. */
+(function () {
+  var only = (location.search.match(/only=([\w-]+)/) || [])[1];
+  var list = only ? [only] : SCENE_FILES;
+  list.forEach(function (f) { document.write('<script src="js/scenes/' + f + '.js"><\/script>'); });
+  ['js/lib/remote-link.js', 'js/lib/listen.js', 'js/lib/live.js'].forEach(function (f) {
+    document.write('<script src="' + f + '" onerror="this.remove()"><\/script>');
+  });
+})();
+</script>
+<script>DECK.boot && DECK.boot();</script>
+</body></html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EFE7D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>Remote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400..800&display=swap">
+<style>
+:root{--paper:#EFE7D6;--stock:#FBF6EA;--ink:#1C1A16;--red:#D33A2C;--red2:#B52E22;--mute:#8E8574;--line:rgba(28,26,22,.12);
+  --serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),var(--paper);background-size:240px 240px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input{font:inherit}
+.serif{font-family:var(--serif);font-variation-settings:"opsz" 144}
+
+#main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:10px;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:5px 10px 5px 8px;border-radius:99px;background:rgba(28,26,22,.06);color:var(--mute);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pill.ok{color:var(--ink);background:var(--stock);box-shadow:0 1px 0 var(--line)}
+.pill.bad{color:var(--red);background:rgba(211,58,44,.10)}
+.pill.live{color:var(--stock);background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+.pill.live i{background:var(--stock)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(211,58,44,.18)}}
+
+.card{background:var(--stock);border-radius:16px;padding:12px 14px 13px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 24px -14px rgba(60,40,10,.35);position:relative}
+.where{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scn{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:23px;font-weight:620;line-height:1.1;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scn b{color:var(--red);font-weight:700;margin-right:6px}
+.stp{font-size:12.5px;color:var(--mute);font-weight:650;white-space:nowrap}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{height:4px;flex:1;border-radius:2px;background:rgba(28,26,22,.12)}
+.dots i.on{background:var(--ink)}
+.lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.now{margin-top:9px;font-size:15px;line-height:1.35;color:#4a453c}
+.now .lab{margin-right:6px}
+.claude{margin-top:7px;font-size:14.5px;line-height:1.35;color:#4a453c;display:flex;gap:6px;align-items:baseline}
+.claude .lab{flex:none}
+.claude span{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.row{display:flex;gap:10px}
+#back{flex:1;height:58px;border-radius:16px;background:var(--stock);color:var(--ink);font-weight:750;font-size:17px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 18px -12px rgba(60,40,10,.35);display:flex;align-items:center;justify-content:center;gap:8px}
+#back .ar{font-family:var(--serif);font-size:28px;line-height:0;margin-top:-3px}
+#back:active{transform:scale(.98);background:#f3ecdc}
+#back.sending{opacity:.55}
+
+#next{flex:1 1 auto;min-height:46vh;min-height:46svh;border-radius:22px;background:var(--red);color:var(--stock);text-align:left;padding:22px 22px 24px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  box-shadow:0 2px 0 rgba(255,255,255,.18) inset,0 -3px 0 rgba(0,0,0,.12) inset,0 22px 34px -18px rgba(120,30,20,.55);transition:transform .08s ease-out,background-color .15s}
+#next:active{transform:scale(.985);background:var(--red2)}
+#next .big{font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:76px;font-weight:700;line-height:.9;letter-spacing:-.025em;display:flex;align-items:center;gap:14px}
+#next .big .ar{font-size:64px;transform:translateY(-3px)}
+#next .cue{font-family:var(--serif);font-variation-settings:"opsz" 144;font-style:italic;font-weight:500;font-size:33px;line-height:1.12;letter-spacing:-.01em;margin-top:6px}
+#next .lab{color:rgba(251,246,234,.72)}
+#next .sm{font-size:13px;font-weight:650;color:rgba(251,246,234,.8);margin-top:10px;min-height:16px}
+#next.sending .big{opacity:.75}
+#next.warn{background:var(--ink)}
+#next.warn .sm{color:#ffb4a8}
+#next.end{background:#cfc5b2;color:var(--ink)}
+#next.end .lab,#next.end .sm{color:var(--mute)}
+#next::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.16),transparent 60%);pointer-events:none}
+
+.hint{text-align:center;font-size:12.5px;color:var(--mute);font-weight:600;padding:2px 0 0}
+
+#tools{padding:6px max(12px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.sec{background:var(--stock);border-radius:16px;padding:13px 14px 14px;box-shadow:0 10px 24px -16px rgba(60,40,10,.35)}
+.sec h2{margin:0 0 10px;font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:21px;font-weight:620;letter-spacing:-.01em}
+.btn{height:54px;border-radius:13px;background:var(--paper);font-weight:750;font-size:16.5px;padding:0 16px;box-shadow:0 0 0 1px var(--line) inset}
+.btn:active{transform:scale(.98)}
+.btn.ink{background:var(--ink);color:var(--stock);box-shadow:none}
+.btn.red{background:var(--red);color:var(--stock);box-shadow:none}
+.btn.on{background:var(--ink);color:var(--stock)}
+.grow{flex:1}
+.fld{width:100%;height:54px;border-radius:13px;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--line) inset;padding:0 14px;font-size:17px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.fld:focus{box-shadow:0 0 0 2px var(--ink) inset}
+.fld::placeholder{color:#aaa190}
+.fb{font-size:13.5px;font-weight:650;color:var(--mute);margin-top:8px;min-height:17px}
+.fb.ok{color:var(--ink)}
+.fb:empty{display:none}
+.fb.bad{color:var(--red)}
+details.sec summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:21px;font-weight:620;min-height:34px}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary::after{content:"+";font-family:var(--sans);font-weight:500;font-size:26px;color:var(--mute);transition:transform .2s}
+details[open].sec summary::after{transform:rotate(45deg)}
+details.sec .body{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.sub{font-size:13.5px;color:var(--mute);line-height:1.35;margin:-4px 0 10px}
+.meta{font-size:12px;color:var(--mute);line-height:1.5;text-align:center;padding:4px 10px}
+
+#mini{position:fixed;left:0;right:0;bottom:0;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:linear-gradient(rgba(239,231,214,0),var(--paper) 18px);display:flex;gap:10px;transform:translateY(120%);transition:transform .22s ease-out;z-index:5}
+#mini.show{transform:none}
+#mini button{height:66px;border-radius:16px;font-weight:800}
+#mback{width:84px;background:var(--stock);box-shadow:0 0 0 1px var(--line) inset;font-size:15px}
+#mnext{flex:1;background:var(--red);color:var(--stock);font-family:var(--serif);font-variation-settings:"opsz" 144;font-size:30px;letter-spacing:-.01em;box-shadow:0 14px 26px -14px rgba(120,30,20,.6)}
+#mnext.warn{background:var(--ink)}
+
+/* phone mic bar */
+#micbar{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:14px;padding:8px 14px;text-align:left;background:var(--stock);
+  box-shadow:0 0 0 1.5px var(--line) inset;font-weight:750;font-size:15.5px;line-height:1.2}
+#micbar .mi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(28,26,22,.08)}
+#micbar .mi svg{width:16px;height:16px;fill:currentColor}
+#micbar .mt{min-width:0}
+#micbar .mt small{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#micbar.ready .mi{background:var(--ink);color:var(--stock)}
+#micbar.live{background:var(--red);color:var(--stock);box-shadow:none;animation:pulse 1.2s ease-in-out infinite}
+#micbar.live .mi{background:var(--stock);color:var(--red)}
+#micbar.live small{color:rgba(251,246,234,.85)}
+#micbar.need{background:#F6D33C;color:var(--ink);box-shadow:none;animation:pulse 1s ease-in-out infinite}
+#micbar.need .mi{background:var(--ink);color:#F6D33C}
+#micbar.bad{color:var(--red)}
+#micbar:active{transform:scale(.99)}
+</style>
+</head>
+<body>
+<div id="main">
+  <div class="pills" id="pills"></div>
+  <div class="card">
+    <div class="where"><div class="scn" id="scn">Connecting…</div><div class="stp" id="stp"></div></div>
+    <div class="dots" id="dots"></div>
+    <div class="now" id="now"><span class="lab">Now</span><span id="nowt">—</span></div>
+    <div class="claude"><span class="lab">Claude:</span><span id="cl">—</span></div>
+  </div>
+  <button id="micbar" type="button" aria-label="Phone microphone"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.2a7.8 7.8 0 0 0 6.9 7.7V22h1.8v-2.8a7.8 7.8 0 0 0 6.9-7.7H18z"/></svg></span><span class="mt"><span id="mict">Phone mic</span><small id="mics"></small></span></button>
+  <div class="row"><button id="back" type="button" aria-label="Back"><span class="ar">‹</span>Back</button></div>
+  <button id="next" type="button" aria-label="Next">
+    <div class="big"><span id="nbig">Next</span><span class="ar">→</span></div>
+    <div><div class="lab" id="nlab">Tap when you say</div><div class="cue" id="ncue">…</div><div class="sm" id="nsm"></div></div>
+  </button>
+  <div class="hint">Scroll down for words, volunteer, Claude, mute, reset</div>
+</div>
+
+<div id="tools">
+  <section class="sec">
+    <h2>Live Claude</h2>
+    <div class="row"><button class="btn grow" id="redo" type="button">Redo</button><button class="btn ink grow" id="backup" type="button">Use backup</button></div>
+    <div class="fb" id="fbLive"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Add a word</h2>
+    <form class="row" id="loveForm" autocomplete="off"><input class="fld" id="love" maxlength="40" placeholder="Something a student loves" enterkeyhint="send" autocapitalize="none"><button class="btn red" type="submit">Add</button></form>
+    <div class="fb" id="fbLove"></div>
+  </section>
+
+  <details class="sec" id="volBox">
+    <summary>Volunteer</summary>
+    <form class="body" id="volForm" autocomplete="off">
+      <input class="fld" id="vLove" maxlength="80" placeholder="What they love" enterkeyhint="next">
+      <input class="fld" id="vDream" maxlength="160" placeholder="Their craziest dream" enterkeyhint="send">
+      <button class="btn red" type="submit">Send to the screen</button>
+      <div class="fb" id="fbVol"></div>
+    </form>
+  </details>
+
+  <section class="sec">
+    <div class="row"><button class="btn grow" id="mute" type="button">Sound: on</button><button class="btn grow" id="reset" type="button">Reset show…</button></div>
+    <div class="fb" id="fbMisc"></div>
+  </section>
+  <div class="meta" id="meta"></div>
+</div>
+
+<div id="mini"><button id="mback" type="button">‹ Back</button><button id="mnext" type="button">Next →</button></div>
+
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var ROOM = Q.get('room') || 'ja2-Mexum7stOJo4uLlj7usPC3ha6O';
+
+  /* ================= relay (identical block in js/lib/remote-link.js) ================= */
+  function Relay(side, room, onMsg, onChange) {
+    var other = side === 'd' ? 'r' : 'd';
+    var BROKERS = [
+      { k: 'h', name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
+      { k: 'e', name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+      { k: 's', name: 'shiftr', url: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public' }
+    ];
+    if (/[?&]nomqtt/.test(location.search)) BROKERS = [];   // test / emergency: ntfy only
+    var TOP_IN = 'ja/' + room + '/' + other, TOP_OUT = 'ja/' + room + '/' + side;
+    var NTFY = 'https://ntfy.sh/' + room;
+    var enc = new TextEncoder(), dec = new TextDecoder();
+    var R = { brokers: BROKERS, ntfy: 'connecting', count: { msgs: 0, ntfy: 0 }, lastRx: 0 };
+
+    function vlen(n) { var o = []; do { var b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 128; o.push(b); } while (n > 0); return o; }
+    function str(s) { var b = enc.encode(s), o = [b.length >> 8, b.length & 255]; for (var i = 0; i < b.length; i++) o.push(b[i]); return o; }
+    function pkt(h, body) { var head = [h].concat(vlen(body.length)), u = new Uint8Array(head.length + body.length); u.set(head); u.set(body, head.length); return u; }
+
+    function open(b) {
+      clearTimeout(b.retryT);
+      b.st = 'connecting'; b.buf = new Uint8Array(0); onChange();
+      var ws;
+      try { ws = new WebSocket(b.url, ['mqtt']); } catch (e) { b.st = 'off'; retry(b); return; }
+      b.ws = ws; ws.binaryType = 'arraybuffer';
+      var ct = setTimeout(function () { if (b.ws === ws && b.st !== 'ok') { try { ws.close(); } catch (e) { } } }, 12000);
+      ws.onopen = function () {
+        var body = str('MQTT').concat([4, b.user ? 0xC2 : 0x02, 0, 45], str(side + Math.random().toString(36).slice(2, 12)));
+        if (b.user) body = body.concat(str(b.user), str(b.pass));
+        ws.send(pkt(0x10, body));
+      };
+      ws.onmessage = function (e) { if (b.ws === ws) { try { feed(b, new Uint8Array(e.data)); } catch (x) { } } };
+      ws.onerror = function () { };
+      ws.onclose = function () {
+        clearTimeout(ct);
+        if (b.ws !== ws) return;
+        b.ws = null; clearInterval(b.ping); b.st = 'off'; onChange(); retry(b);
+      };
+    }
+    function retry(b) { clearTimeout(b.retryT); b.retryMs = Math.min((b.retryMs || 1500) * 1.7, 20000); b.retryT = setTimeout(function () { open(b); }, b.retryMs); }
+    function feed(b, a) {
+      var buf = new Uint8Array(b.buf.length + a.length); buf.set(b.buf); buf.set(a, b.buf.length);
+      var off = 0;
+      while (buf.length - off >= 2) {
+        var mul = 1, len = 0, i = off + 1, byte = 0, ok = true;
+        do { if (i >= buf.length || i - off > 4) { ok = false; break; } byte = buf[i++]; len += (byte & 127) * mul; mul *= 128; } while (byte & 128);
+        if (!ok || buf.length < i + len) break;
+        var h = buf[off], type = h >> 4, body = buf.subarray(i, i + len);
+        off = i + len;
+        b.rx = Date.now();
+        if (type === 2) {                                       // CONNACK -> SUBSCRIBE
+          if (body[1] !== 0) { try { b.ws.close(); } catch (e) { } return; }
+          b.ws.send(pkt(0x82, [0, 1].concat(str(TOP_IN), [0])));
+        } else if (type === 9) {                                // SUBACK -> ready
+          b.st = 'ok'; b.retryMs = 1500; clearInterval(b.ping);
+          b.ping = setInterval(function () {
+            if (!b.ws) return;
+            if (Date.now() - b.rx > 50000) { try { b.ws.close(); } catch (e) { } return; }   // dead line: reconnect
+            try { b.ws.send(new Uint8Array([0xC0, 0])); } catch (e) { }
+          }, 20000);
+          onChange();
+        } else if (type === 3) {                                // PUBLISH (QoS 0)
+          var tl = (body[0] << 8) | body[1], p = 2 + tl + (((h >> 1) & 3) ? 2 : 0);
+          if (dec.decode(body.subarray(2, 2 + tl)) !== TOP_IN) continue;
+          var m; try { m = JSON.parse(dec.decode(body.subarray(p))); } catch (e) { continue; }
+          R.lastRx = Date.now(); onMsg(m, b.k);
+        }
+      }
+      b.buf = buf.slice(off);
+    }
+
+    var es = null, esRetry = 4000;
+    function ntfyOpen() {
+      try { if (es) es.close(); } catch (e) { }
+      var src;
+      try { src = new EventSource(NTFY + '/sse'); } catch (e) { R.ntfy = 'off'; return; }
+      es = src;
+      src.onopen = function () { if (es === src) { R.ntfy = 'ok'; esRetry = 4000; onChange(); } };
+      src.onerror = function () {
+        if (es !== src) return;
+        R.ntfy = 'off'; onChange();
+        if (src.readyState === 2) { setTimeout(ntfyOpen, esRetry); esRetry = Math.min(esRetry * 2, 60000); }
+      };
+      src.onmessage = function (e) {
+        if (es !== src) return;
+        var d, m;
+        try { d = JSON.parse(e.data); if (d.event && d.event !== 'message') return; m = JSON.parse(d.message); } catch (x) { return; }
+        if (!m || m.f !== other) return;
+        R.lastRx = Date.now(); onMsg(m, 'n');
+      };
+    }
+
+    R.mask = function () { return BROKERS.filter(function (b) { return b.st === 'ok'; }).map(function (b) { return b.k; }).join(''); };
+    R.shares = function (peerMask) {
+      var mine = R.mask(); if (peerMask == null) return !!mine;
+      for (var i = 0; i < peerMask.length; i++) if (mine.indexOf(peerMask[i]) >= 0) return true;
+      return false;
+    };
+    // mode 'mqtt' = brokers only; 'both' = brokers + ntfy. Falls back to ntfy when no broker is up (unless mqttOnly).
+    R.send = function (obj, mode) {
+      obj.m = R.mask();
+      var s = JSON.stringify(obj), sent = 0, payload = Array.prototype.slice.call(enc.encode(s));
+      BROKERS.forEach(function (b) {
+        if (b.st === 'ok' && b.ws && b.ws.readyState === 1) { try { b.ws.send(pkt(0x30, str(TOP_OUT).concat(payload))); sent++; } catch (e) { } }
+      });
+      var viaN = mode === 'both' || (!sent && mode !== 'mqttOnly');
+      if (viaN) {
+        R.count.ntfy++;
+        fetch(NTFY + '?cache=no', { method: 'POST', body: s }).then(function (r) { R.ntfyErr = r.ok ? '' : ('ntfy ' + r.status); onChange(); })
+          .catch(function () { R.ntfyErr = 'ntfy send failed'; onChange(); });
+      }
+      if (sent || viaN) R.count.msgs++;
+      return sent;
+    };
+    R.wake = function () { BROKERS.forEach(function (b) { if (!b.ws || b.ws.readyState > 1) open(b); }); if (!es || es.readyState === 2) ntfyOpen(); };
+    BROKERS.forEach(open);
+    ntfyOpen();
+    return R;
+  }
+  /* ================= end relay ================= */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ME = Math.random().toString(36).slice(2, 8), BOOT_T = Date.now();
+  var seq = 0;
+  var deck = null, deckSeen = 0, deckMask = null, lastBoot = '', lastQ = 0;
+  var pend = [];                 // commands the deck hasn't confirmed: {key, m, sent, kind, fb}
+  var lastNtfyHello = 0, ntfyHellos = 0, helloT = null, lastHello = 0;
+  var lastTap = { next: 0, prev: 0 };
+  var relay = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function deckLive() { return deck && Date.now() - deckSeen < 25000; }   // the deck sends a heartbeat every 10 s over the brokers
+  // use ntfy (limited) only when the brokers can't reach the deck
+  function needNtfy(userAsked) {
+    if (!relay.mask()) return true;
+    if (deckMask != null && !relay.shares(deckMask)) return true;
+    if (deckLive()) return false;
+    return !!userAsked;
+  }
+
+  /* ---------- sending ---------- */
+  function send(t, data, fb) {
+    var m = { f: 'r', id: ME, k: ++seq, t: t };
+    if (data) for (var x in data) m[x] = data[x];
+    var p = { key: ME + ':' + m.k, m: m, sent: Date.now(), tries: 1, kind: t, fb: fb || '' };
+    pend.push(p);
+    relay.send(m, needNtfy(false) ? 'both' : 'mqtt');
+    if (fb) setFb(fb, 'Sending…', '');
+    render();
+    return p;
+  }
+  function resend(p, userAsked) {
+    p.tries++; p.sent = Date.now();
+    relay.send(p.m, needNtfy(userAsked) ? 'both' : 'mqtt');
+    render();
+  }
+  function hello(userAsked) {
+    clearTimeout(helloT); helloT = null;
+    var now = Date.now();
+    var ntfy = needNtfy(false) || (userAsked && !deckLive() && now - lastNtfyHello > 60000);
+    if (ntfy) { if (now - lastNtfyHello < 30000) ntfy = false; else { lastNtfyHello = now; ntfyHellos++; } }
+    if (!relay.mask() && !ntfy) return;
+    lastHello = now;
+    var m = { f: 'r', id: ME, k: ++seq, t: 'hello' };
+    relay.send(m, ntfy ? 'both' : 'mqttOnly');
+  }
+  function helloSoon() { if (!helloT) helloT = setTimeout(function () { helloT = null; hello(false); }, 300); }
+
+  /* ---------- receiving ---------- */
+  function onMsg(m) {
+    if (m && m.f === 'd' && m.t === 'bye' && m.b === lastBoot) { deckSeen = 0; render(); return; }   // deck page closed
+    if (!m || m.f !== 'd' || m.t !== 's') return;
+    if (m.b !== lastBoot) { if (lastBoot) helloSoon(); lastBoot = m.b; lastQ = 0; }   // deck reloaded: say hello so it knows a phone is here
+    deckSeen = Date.now(); deckMask = typeof m.m === 'string' ? m.m : null; ntfyHellos = 0;
+    if (+m.q <= lastQ) return;                      // same message from another broker, or an older one
+    lastQ = +m.q; deck = m;
+    var ak = Array.isArray(m.ak) ? m.ak : [];
+    pend = pend.filter(function (p) {
+      if (ak.indexOf(p.key) < 0) return true;
+      if (p.kind === 'next' || p.kind === 'prev') p.rtt = Date.now() - p.sent, window.__rtt.push(p.rtt);
+      confirmFb(p);
+      return false;
+    });
+    render();
+  }
+  window.__rtt = [];
+
+  /* ---------- feedback lines ---------- */
+  var fbT = {};
+  function setFb(id, text, cls) { var e = $(id); if (!e) return; e.textContent = text; e.className = 'fb' + (cls ? ' ' + cls : ''); clearTimeout(fbT[id]); }
+  function confirmFb(p) {
+    if (!p.fb) return;
+    var t = { love: '“' + p.m.text + '” is on the screen ✓', vol: 'Sent to the screen ✓', redo: 'Redo sent ✓', backup: 'Backup on the screen ✓',
+      mute: p.m.on ? 'Sound off ✓' : 'Sound on ✓', reset: 'Reset done: first scene, words cleared ✓' }[p.kind] || 'Done ✓';
+    setFb(p.fb, t, 'ok');
+    fbT[p.fb] = setTimeout(function () { setFb(p.fb, '', ''); }, 6000);
+  }
+
+  /* ---------- controls ---------- */
+  function navTap(kind) {
+    wake();
+    var now = Date.now();
+    if (now - lastTap[kind] < 350) return;                       // accidental double tap
+    lastTap[kind] = now;
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) { } }
+    var stuck = pend.filter(function (p) { return p.kind === kind && now - p.sent > 2500; });
+    if (stuck.length) { stuck.forEach(function (p) { resend(p, true); }); return; }   // same key again: never double-steps
+    if (!deckLive() && !relay.mask() && relay.ntfy !== 'ok') { render(); return; }
+    send(kind);
+  }
+  $('next').addEventListener('click', function () { navTap('next'); });
+  $('mnext').addEventListener('click', function () { navTap('next'); });
+  $('back').addEventListener('click', function () { navTap('prev'); });
+  $('mback').addEventListener('click', function () { navTap('prev'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); navTap('next'); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); navTap('prev'); }
+  });
+
+  $('loveForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('love').value.replace(/\s+/g, ' ').trim();
+    if (!v) { setFb('fbLove', 'Type a word first', 'bad'); return; }
+    send('love', { text: v }, 'fbLove');
+    $('love').value = '';
+  });
+  $('vLove').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('vDream').focus(); } });
+  $('volForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('vLove').value.replace(/\s+/g, ' ').trim(), b = $('vDream').value.replace(/\s+/g, ' ').trim();
+    if (!a || !b) { setFb('fbVol', 'Fill in both', 'bad'); return; }
+    send('vol', { love: a, dream: b }, 'fbVol');
+    $('vDream').blur();
+  });
+  $('redo').addEventListener('click', function () { send('redo', null, 'fbLive'); });
+  $('backup').addEventListener('click', function () { send('backup', null, 'fbLive'); });
+  $('mute').addEventListener('click', function () { send('mute', { on: !(deck && deck.mu) }, 'fbMisc'); });
+  $('reset').addEventListener('click', function () {
+    if (!window.confirm('Reset the deck? It goes back to the first scene and clears every word.')) return;
+    send('reset', null, 'fbMisc');
+  });
+
+  /* ---------- render ---------- */
+  function pill(cls, text) { return '<span class="pill ' + cls + '"><i></i>' + esc(text) + '</span>'; }
+  var shownDots = '';
+  function render() {
+    if (!relay) return;
+    var now = Date.now(), mk = relay.mask(), p = '';
+    if (mk) p += pill('ok', 'Relay ' + mk.length + '/3');
+    else if (relay.ntfy === 'ok') p += pill('', 'Backup relay only');
+    else p += pill('bad', 'No relay · retrying');
+    if (deckLive()) p += pill('ok', 'Deck live');
+    else if (deck) p += pill('bad', deckSeen ? 'Deck quiet ' + Math.round((now - deckSeen) / 1000) + 's' : 'Deck closed');
+    else p += pill('', 'Waiting for deck');
+    if (deck && deck.li && deckLive()) p += pill('live', 'Listening');
+    if (deck && deck.mu) p += pill('', 'Muted');
+    $('pills').innerHTML = p;
+
+    var started = deck && deck.on;
+    if (!deck) { $('scn').textContent = 'Waiting for the deck…'; $('stp').textContent = ''; }
+    else if (!started) { $('scn').innerHTML = 'Start screen'; $('stp').textContent = 'NEXT starts the deck'; }
+    else {
+      $('scn').innerHTML = '<b>' + String(deck.sc + 1).padStart(2, '0') + '</b>' + esc(deck.n || '');
+      $('stp').textContent = 'step ' + (deck.st + 1) + '/' + (deck.ss || 1) + (deck.ns ? ' · scene ' + (deck.sc + 1) + '/' + deck.ns : '');
+    }
+    var dk = started ? deck.st + '/' + deck.ss : '';
+    if (dk !== shownDots) {
+      shownDots = dk;
+      var h = '';
+      if (started) for (var i = 0; i < Math.min(deck.ss || 0, 14); i++) h += '<i class="' + (i <= deck.st ? 'on' : '') + '"></i>';
+      $('dots').innerHTML = h;
+    }
+    $('nowt').textContent = started && deck.cue ? '“' + deck.cue + '”' : '—';
+    $('cl').textContent = deck && deck.cl ? deck.cl : '—';
+
+    var pn = pend.filter(function (x) { return x.kind === 'next'; }), pb = pend.filter(function (x) { return x.kind === 'prev'; });
+    var late = pn.some(function (x) { return now - x.sent > 2500; });
+    var atEnd = started && deck.nx === 'End';
+    var nb = $('next'), cls = '';
+    var big = 'Next', lab = 'Tap when you say', cue = deck ? (started ? (deck.nx || '') : 'Start the deck') : '…', sm = '';
+    if (!started && deck) lab = 'First tap';
+    if (atEnd) { cls = 'end'; big = 'End'; lab = 'Last step'; cue = 'Nothing after this'; }
+    if (pn.length) { cls = late ? 'warn' : 'sending'; sm = late ? 'Deck didn’t confirm. Tap again (it won’t skip).' : 'Sending…'; }
+    else if (!deckLive() && !mk && relay.ntfy !== 'ok') sm = 'No connection yet. Use the laptop keys meanwhile.';
+    else if (!deck) sm = 'Open the deck on the laptop.';
+    else if (!deckLive()) sm = 'Deck quiet: a tap will still try.';
+    nb.className = cls;
+    $('nbig').textContent = big; $('nlab').textContent = lab;
+    $('ncue').textContent = cue && cue !== 'Start the deck' && cue !== 'Nothing after this' && cue !== '…' ? '“' + cue + '”' : cue;
+    $('nsm').textContent = sm;
+    $('mnext').className = late ? 'warn' : '';
+    $('mnext').textContent = late ? 'Tap again →' : (atEnd ? 'End' : 'Next →');
+    $('back').className = pb.length ? 'sending' : '';
+    $('mute').textContent = deck && deck.mu ? 'Sound: off' : 'Sound: on';
+    $('mute').className = 'btn grow' + (deck && deck.mu ? ' on' : '');
+    // unconfirmed tool commands
+    pend.forEach(function (x) { if (x.fb && now - x.sent > 3000 && !x.warned) { x.warned = true; setFb(x.fb, 'Deck didn’t confirm. Tap again.', 'bad'); } });
+    $('meta').textContent = 'Relays: ' + relay.brokers.map(function (b) { return b.name + (b.st === 'ok' ? ' ✓' : ' ·'); }).join('  ') +
+      '  ntfy ' + (relay.ntfy === 'ok' ? '✓' : '·') + (relay.ntfyErr ? ' (' + relay.ntfyErr + ')' : '') +
+      ' · phone ' + ME + ' · sent ' + relay.count.msgs + ' (backup ' + relay.count.ntfy + ')';
+  }
+
+  /* ---------- background chores (local only) ---------- */
+  setInterval(function () {
+    var now = Date.now();
+    // one free automatic retry over the brokers for anything unconfirmed after 1.5 s
+    pend.forEach(function (p) { if (p.tries === 1 && now - p.sent > 1500 && relay.mask()) { p.tries++; relay.send(p.m, 'mqttOnly'); } });
+    pend = pend.filter(function (p) { return now - p.sent < 60000; });
+    // deck not heard: say hello again over the brokers (free); over ntfy at most once a minute, only if the brokers can't reach it
+    if (!deckLive() && now - lastHello > 8000) {
+      if (relay.mask()) hello(false);
+      else if (relay.ntfy === 'ok' && now - BOOT_T > 10000 && now - lastNtfyHello > (ntfyHellos < 3 ? 60000 : 300000)) hello(true);   // brokers get 10 s first
+    }
+    // keep-alive over the brokers only (free), so the deck's badge knows the phone is still here
+    if (relay.mask() && now - lastPing > 30000) { lastPing = now; relay.send({ f: 'r', id: ME, k: 0, t: 'ping' }, 'mqttOnly'); }
+    render();
+  }, 500);
+  var lastPing = Date.now();
+
+
+  /* ---------- phone mic: this phone does the hearing and sends the words to the deck ----------
+     Ryan holds the phone, so it hears him far better than a laptop across the room. Recognition runs
+     (Safari / Chrome Web Speech) from the first tap; words are only sent while the deck is listening
+     (scene 3 and the volunteer). The deck pauses its own laptop mic while this phone's heartbeat arrives,
+     and takes over again by itself if the phone goes quiet. Any tap restarts the mic if the browser stopped it. */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var mic = { want: (function () { try { return localStorage.getItem('ja-mic') !== 'off'; } catch (e) { return true; } })(),
+    rec: null, running: false, starting: false, denied: false, needTap: false, err: '', gestureAt: 0,
+    seg: {}, finT: null, intT: null, lastInt: 0, intText: '', lastHb: 0, sentOn: false, heard: '', heardAt: 0, restartT: null, fails: 0 };
+  function micListening() { return !!(deck && deck.li && deckLive()); }
+  function micSend(t, extra, mode) {
+    var m = { f: 'r', id: ME, k: ++seq, t: t };
+    for (var x in extra) m[x] = extra[x];
+    relay.send(m, mode);
+  }
+  function micFinal(text) {
+    text = String(text || '').trim();
+    if (!text || !micListening()) return;
+    micSend('hear', { text: text, fin: 1 }, needNtfy(false) ? 'both' : 'mqtt');
+    mic.heard = text; mic.heardAt = Date.now(); micPaint();
+  }
+  function micInterim(text) {
+    mic.intText = String(text || '').trim();
+    if (!mic.intText || !micListening()) return;
+    var wait = 260 - (Date.now() - mic.lastInt);
+    clearTimeout(mic.intT);
+    if (wait > 0) { mic.intT = setTimeout(function () { micInterim(mic.intText); }, wait); return; }
+    mic.lastInt = Date.now();
+    micSend('hear', { text: mic.intText, fin: 0 }, 'mqttOnly');
+  }
+  // words the recognizer keeps revising but never marks final (iOS does this): settle them after a pause
+  function micSettle() {
+    Object.keys(mic.seg).forEach(function (i) {
+      var s = mic.seg[i];
+      if (!s.done && s.pend) { micFinal(s.pend); s.sent = s.words; s.pend = ''; }
+    });
+  }
+  function micBuild() {
+    var r = new SR();
+    r.continuous = true; r.interimResults = true; r.lang = 'en-US'; r.maxAlternatives = 1;
+    r.onstart = function () { mic.running = true; mic.starting = false; mic.needTap = false; mic.err = ''; mic.fails = 0; micPaint(); };
+    r.onresult = function (e) {
+      var now = Date.now();
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var res = e.results[i], text = (res[0] && res[0].transcript || '').trim();
+        var words = text ? text.split(/\s+/) : [];
+        var s = mic.seg[i] || (mic.seg[i] = { sent: 0, words: 0, pend: '', done: false });
+        if (s.done) continue;
+        var pend = words.slice(s.sent).join(' ');
+        if (res.isFinal) { if (pend) micFinal(pend); s.sent = words.length; s.pend = ''; s.done = true; }
+        else { s.pend = pend; s.words = words.length; if (pend) micInterim(pend); }
+        if (text) { mic.heard = text; mic.heardAt = now; }
+      }
+      clearTimeout(mic.finT);
+      mic.finT = setTimeout(micSettle, deck && deck.lm === 'volunteer' ? 2200 : 1100);
+      micPaint();
+    };
+    r.onerror = function (e) {
+      var err = e && e.error;
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        if (Date.now() - mic.gestureAt < 4000) { mic.denied = true; mic.err = 'blocked'; }
+        else mic.needTap = true;
+      } else if (err === 'network') mic.err = 'network';
+      else if (err === 'audio-capture') mic.err = 'nomic';
+      micPaint();
+    };
+    r.onend = function () {
+      mic.running = false; mic.starting = false;
+      clearTimeout(mic.finT); micSettle(); mic.seg = {};
+      if (mic.rec !== r) return;
+      micPaint();
+      if (mic.want && !mic.denied) {
+        clearTimeout(mic.restartT);
+        mic.restartT = setTimeout(function () { micStart(false); }, mic.fails > 3 ? 2000 : 250);
+      }
+    };
+    return r;
+  }
+  function micStart(gesture) {
+    if (!SR || !mic.want || mic.running || mic.starting) return;
+    if (gesture) { mic.gestureAt = Date.now(); mic.denied = false; }
+    else if (mic.denied) return;
+    try {
+      mic.rec = mic.rec || micBuild();
+      mic.starting = true;
+      mic.rec.start();
+    } catch (e) {
+      mic.starting = false;
+      if (/already/i.test(String(e && e.message))) { mic.running = true; }
+      else { mic.fails++; try { mic.rec && mic.rec.abort(); } catch (x) { } mic.rec = null; if (!gesture) mic.needTap = true; }
+    }
+    setTimeout(function () { if (mic.starting && !mic.running) { mic.starting = false; if (!gesture) mic.needTap = true; micPaint(); } }, 4000);
+    micPaint();
+  }
+  function micStop() {
+    clearTimeout(mic.restartT); clearTimeout(mic.finT);
+    var r = mic.rec; mic.rec = null; mic.running = false; mic.starting = false;
+    if (r) { try { r.onend = null; r.abort(); } catch (e) { } }
+    if (mic.sentOn) { mic.sentOn = false; micSend('mic', { on: 0 }, 'mqttOnly'); }
+    micPaint();
+  }
+  $('micbar').addEventListener('click', function () {
+    if (!SR) return;
+    if (mic.want && mic.running && !mic.needTap) { if (!confirm('Turn the phone mic off? The laptop will listen instead.')) return; mic.want = false; micStop(); }
+    else { mic.want = true; mic.needTap = false; micStart(true); }
+    try { localStorage.setItem('ja-mic', mic.want ? 'on' : 'off'); } catch (e) { }
+    micPaint();
+  });
+  // every tap on the page is a user gesture: use it to (re)start the mic if the browser stopped it
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#micbar')) return;
+    if (mic.want && !mic.running && !mic.starting) micStart(true);
+  }, { passive: true });
+  function micPaint() {
+    var b = $('micbar'); if (!b) return;
+    var cls = '', t = '', sm = '', li = micListening();
+    if (!SR) { cls = 'bad'; t = 'Phone mic not available here'; sm = 'Open this page in Safari (iPhone) or Chrome (Android). The laptop listens instead.'; }
+    else if (!mic.want) { t = 'Phone mic off'; sm = 'The laptop listens. Tap to use the phone mic.'; }
+    else if (mic.denied) { cls = 'need'; t = 'Mic blocked: allow it, then tap here'; sm = 'Safari: aA → Website Settings → Microphone → Allow'; }
+    else if (!mic.running && (mic.needTap || li)) { cls = 'need'; t = 'Tap here to turn the phone mic on'; sm = li ? 'The deck is listening right now' : 'The deck will listen soon'; }
+    else if (!mic.running) { t = 'Phone mic: tap anywhere to start'; sm = 'Allow the microphone when asked'; }
+    else if (li) { cls = 'live'; t = 'Listening on your phone'; sm = mic.heard && Date.now() - mic.heardAt < 8000 ? '“' + mic.heard.slice(-70) + '”' : 'Repeat each answer out loud'; }
+    else { cls = 'ready'; t = 'Phone mic ready'; sm = 'It sends words only while the deck is listening'; }
+    if (mic.err === 'network' && mic.want && SR) sm = 'Mic needs internet: check Wi-Fi';
+    if (mic.err === 'nomic' && mic.want && SR) sm = 'No microphone found';
+    b.className = cls; $('mict').textContent = t; $('mics').textContent = sm;
+  }
+  // heartbeat + keep it running while wanted
+  setInterval(function () {
+    var now = Date.now(), li = micListening();
+    if (mic.running && li) {
+      if (now - mic.lastHb > 2500) { mic.lastHb = now; mic.sentOn = true; micSend('mic', { on: 1 }, 'mqttOnly'); }
+    } else if (mic.sentOn && (!mic.running || !li)) { mic.sentOn = false; micSend('mic', { on: 0 }, 'mqttOnly'); }
+    if (li && mic.want && !mic.running && !mic.starting && !mic.denied) micStart(false);   // try without a tap (works on most phones)
+    micPaint();
+  }, 700);
+  micPaint();
+
+  /* ---------- keep the screen awake ---------- */
+  var wl = null, waking = false;
+  function wake() {
+    if (wl || waking || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    waking = true;
+    try { navigator.wakeLock.request('screen').then(function (l) { waking = false; wl = l; l.addEventListener('release', function () { wl = null; }); }, function () { waking = false; }); }
+    catch (e) { waking = false; }
+  }
+  document.addEventListener('pointerdown', wake, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    wake(); relay.wake(); helloSoon();
+  });
+  addEventListener('online', function () { relay.wake(); helloSoon(); });
+  addEventListener('pageshow', function (e) { if (e.persisted) { relay.wake(); helloSoon(); } });
+
+  /* ---------- mini NEXT bar when the big one is scrolled away ---------- */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { $('mini').classList.toggle('show', !es[0].isIntersecting); }, { threshold: 0.6 }).observe($('next'));
+  }
+
+  var lastMask = '';
+  relay = Relay('r', ROOM, onMsg, function () {
+    if (!relay) return;
+    var mk = relay.mask();
+    if (mk !== lastMask) { if (mk.length > lastMask.length) helloSoon(); lastMask = mk; }
+    render();
+  });
+  render(); wake();
+  window.__remote = { relay: relay, get deck() { return deck; }, get pend() { return pend; }, me: ME, mic: mic,
+    micTest: function (text, fin) { if (fin) micFinal(text); else micInterim(text); }, micHb: function (on) { micSend('mic', { on: on ? 1 : 0 }, 'mqttOnly'); } };
+})();
+</script>
+</body></html>

@@ -14,8 +14,9 @@
     -webkit-mask:radial-gradient(circle at 50% 0,#0000 26px,#000 27px) top/88px 100% repeat-x}
   .s18-qr{position:absolute;left:70px;top:70px;width:860px;height:860px;background:#1C1A16;border-radius:22px;overflow:hidden}
   .s18-qr .k{position:absolute;left:70px;top:84px;font:700 40px/1 Archivo;letter-spacing:.22em;color:#F6D9CF}
-  .s18-qr .h{position:absolute;left:62px;top:190px;font:800 118px/1 Archivo;font-stretch:76%;color:#FBF6EA;white-space:nowrap}
-  .s18-qr .a{position:absolute;left:46px;top:300px;font:900 430px/1 Archivo;font-stretch:66%;letter-spacing:-.01em;color:#FF6B57}
+  .s18-qr .h{position:absolute;left:62px;top:180px;font:900 190px/1 Archivo;font-stretch:72%;color:#FBF6EA;white-space:nowrap}
+  .s18-qr .a{position:absolute;left:50px;top:360px;font:900 246px/1 Archivo;font-stretch:64%;letter-spacing:-.01em;color:#FF6B57;white-space:nowrap}
+  .s18-qr .o{position:absolute;left:70px;top:650px;font:700 34px/1 Archivo;color:#b9ad95}
   .s18-qr .b{position:absolute;left:70px;bottom:74px;right:70px;display:flex;gap:16px}
   .s18-qr .b span{flex:1;padding:18px 0 14px;border:3px solid #FBF6EA;border-radius:16px;text-align:center;font:800 34px/1 Archivo;font-stretch:80%;color:#FBF6EA}
   .s18-tx{position:absolute;left:1010px;top:120px;width:700px}
@@ -48,10 +49,10 @@
       `<div class="a">ADMIT ONE</div><div class="b">Just<br><i>ask.</i></div><div class="c">SEND YOURS TONIGHT</div>`, 'opacity:0');
     const wrap = c.el('div', 's18-wrap', c.world,
       `<div class="s18-card">
-         <div class="s18-qr"><div class="k">ON YOUR LAPTOP</div><div class="h">ryrycd.github.io</div><div class="a">/ask</div>
+         <div class="s18-qr"><div class="k">ON YOUR LAPTOP</div><div class="h">is.gd/</div><div class="a">nidoask</div><div class="o">or ryrycd.github.io/ask</div>
            <div class="b"><span>WhatsApp</span><span>iMessage</span><span>LinkedIn</span></div></div>
          <div class="s18-tx"><div class="t">Tell me<br>when they<br><em>say yes.</em></div>
-           <div class="u">ryrycd.github.io/ask</div><div class="v">Tap <b style="color:#D33A2C">Tell Ryan</b> at the bottom</div></div>
+           <div class="u">is.gd/nidoask</div><div class="v">Tap <b style="color:#D33A2C">Tell Ryan</b> at the bottom</div></div>
        </div>`, 'opacity:0;z-index:30');
     // the stub sits under the body at 600px wide (scale 600/1760), centred at y = 660 + 170
     const S0 = 600 / 1760;

@@ -33,7 +33,8 @@
   .s17-url{position:absolute;left:420px;top:978px;width:1080px;height:86px;display:flex;align-items:center;justify-content:center;gap:26px;z-index:16;
     background:#1C1A16;border-radius:20px;box-shadow:0 18px 30px rgba(60,40,10,.25)}
   .s17-url .k{font:700 26px/1 Archivo;letter-spacing:.2em;color:#F6D9CF}
-  .s17-url .u{font:800 62px/1 Archivo;font-stretch:76%;color:#FBF6EA;white-space:nowrap}
+  .s17-url .u{font:900 72px/1 Archivo;font-stretch:76%;color:#FBF6EA;white-space:nowrap}
+  .s17-url .o{font:700 24px/1 Archivo;color:#b9ad95;white-space:nowrap}
   .s17-url .u b{color:#FF6B57;font-weight:900}
   .s17-cnt{position:absolute;right:40px;top:800px;width:310px;padding:18px 0 22px;text-align:center;z-index:45;background:#1C1A16;border-radius:22px;box-shadow:0 20px 34px rgba(60,40,10,.3)}
   .s17-cnt .n{font:900 150px/1 Archivo;font-stretch:72%;color:#FF6B57}
@@ -81,7 +82,7 @@
     if (off) c.onClear(off);
 
     /* laptops: ryrycd.github.io/ask, and every finished ask flies in as a stamped ticket (counted, never shown) */
-    const urlBar = c.el('div', 's17-url', c.world, '<span class="k">ON YOUR LAPTOP</span><span class="u">ryrycd.github.io<b>/ask</b></span>', 'opacity:0');
+    const urlBar = c.el('div', 's17-url', c.world, '<span class="k">ON YOUR LAPTOP</span><span class="u">is.gd/<b>nidoask</b></span><span class="o">or ryrycd.github.io/ask</span>', 'opacity:0');
     const cnt = c.el('div', 's17-cnt', c.world, '<div class="n">0</div><div class="l">ASKS WRITTEN</div>', 'opacity:0');
     const cntN = cnt.querySelector('.n'), cntL = cnt.querySelector('.l');
     let shown = 0, cntOn = false, flying = 0;
